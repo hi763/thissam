@@ -99,6 +99,19 @@ body{background:radial-gradient(ellipse at top right,#342051,#100c22 60%)}
   .songs .song span,.songs .song small{display:block;margin-left:0}
   .stage{height:clamp(246px,42dvh,410px)}
 }
+
+#songSetup{padding:clamp(12px,3.5vw,26px);border:1px solid #655080;border-radius:20px;background:linear-gradient(145deg,#2d1e48,#18122b);box-shadow:0 18px 46px #08061266}
+#songSetup .controls{margin-bottom:0}
+#cardPreview{display:block;width:min(100%,360px);max-height:28dvh;margin:12px auto 0;border:1px solid #655080;border-radius:12px;object-fit:contain;background:#100c22}
+#gameView{display:flex;flex-direction:column;min-height:0}
+.game-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#e7d9ff}
+.game-bar button{padding:6px 9px}
+.game-active:not(.xr-active) header{display:none}
+.game-active:not(.xr-active) .stage{height:clamp(180px,calc(100dvh - 175px),650px)}
+.game-active .pads{margin-bottom:2px}
+.xr-active #gameView{flex:1}
+.xr-active .game-bar{display:none}
+.xr-active .stage{height:auto}
 </style>
 </head>
 <body>
@@ -113,6 +126,7 @@ body{background:radial-gradient(ellipse at top right,#342051,#100c22 60%)}
   </div>
 </section>
 <div id="playView" hidden>
+<section id="songSetup" aria-label="난이도와 곡 선택">
 <div class="song-heading"><h2 id="modeTitle"></h2><div class="launch">
   <button id="floorAR" hidden>바닥 AR 시작</button>
   <button id="showCard" hidden>AR 카드 인쇄</button>
@@ -122,9 +136,12 @@ body{background:radial-gradient(ellipse at top right,#342051,#100c22 60%)}
 <div class="controls">
 <button id="camera">카드 AR 켜기</button>
 <button id="start" class="primary">연습 시작</button>
-<button id="stop" disabled>중지</button>
 <label>음량 <input id="volume" type="range" min="0" max="100" value="65"></label>
 </div>
+<video id="cardPreview" playsinline muted autoplay hidden aria-label="AR 카드 카메라 미리보기"></video>
+</section>
+<section id="gameView" hidden aria-label="리듬 게임">
+<div class="game-bar"><strong id="playingSong"></strong><button id="stop" type="button">곡 선택으로</button></div>
 <div class="stage" id="stage">
 <video id="video" playsinline muted hidden></video>
 <canvas id="game" aria-hidden="true"></canvas>
@@ -154,6 +171,7 @@ body{background:radial-gradient(ellipse at top right,#342051,#100c22 60%)}
 <button id="againFloor" hidden>판 다시 놓기</button>
 <button id="exitFloor">AR 종료</button>
 </div>
+</section>
 <p id="status" role="status">카메라 없이 연습할 수 있어요. 노트가 판정선에 닿을 때 아래 버튼을 누르세요.</p>
 </div>
 </main>
@@ -313,14 +331,29 @@ byId('changeMode').addEventListener('click', () => {
   resetRound();
 });
 byId('retry').addEventListener('click', start);
+function showGame(active) {
+  byId('songSetup').hidden = active;
+  byId('gameView').hidden = !active;
+  main.classList.toggle('game-active', active);
+  if (active) {
+    const track = songGroups[difficulty][selected];
+    byId('playingSong').textContent = track.title + ' · ' + track.label;
+  }
+}
+
+function returnToSongs() {
+  resetRound();
+  showGame(false);
+  songButtons[selected]?.focus();
+}
+
 byId('pickSong').addEventListener('click', async () => {
   if (floor) await floor.xr.end().catch(() => {});
   if (floor) return;
-  resetRound();
-  songButtons[selected]?.focus();
+  returnToSongs();
 });
 byId('result').addEventListener('keydown', event => {
-  if (event.key === 'Escape') resetRound();
+  if (event.key === 'Escape' && !floor) returnToSongs();
 });
 
 function updateButtons() {
@@ -335,7 +368,7 @@ function updateButtons() {
   byId('start').disabled = Boolean(session) || busy || openingFloor || (mode === 'card' && !stream);
   byId('changeMode').disabled = busy || openingFloor;
   byId('start').textContent = stream ? 'AR 시작' : '연습 시작';
-  byId('stop').disabled = !session;
+  byId('stop').disabled = busy;
   byId('floorAR').disabled = Boolean(session) || busy || openingFloor;
   updateFloorControls();
   byId('stop').hidden = mode === 'floor';
@@ -367,6 +400,8 @@ function clearCamera() {
   stream?.getTracks().forEach(track => track.stop());
   stream = undefined;
   video.srcObject = null;
+  byId('cardPreview').srcObject = null;
+  byId('cardPreview').hidden = true;
   video.hidden = true;
   anchor = undefined;
   lastSeen = -Infinity;
@@ -389,10 +424,13 @@ byId('camera').addEventListener('click', async () => {
     video.srcObject = stream;
     await video.play();
     video.hidden = false;
+    byId('cardPreview').srcObject = stream;
+    byId('cardPreview').hidden = false;
     status.textContent = '인쇄한 AR 카드를 카메라에 보여 주세요.';
     stream.getVideoTracks()[0].addEventListener('ended', () => {
       stop(false);
       clearCamera();
+      returnToSongs();
       updateButtons();
       status.textContent = '카메라 연결이 끊겼어요. 카메라를 다시 켜거나 연습을 시작하세요.';
     });
@@ -620,6 +658,7 @@ async function start() {
     for (let tick = 3; tick >= 1; tick--) {
       tone(bus, startTime - tick * beat, 84, .09, .16, 'sine');
     }
+    showGame(true);
     session = {
       ...buildScore(track, difficulty), startTime, bus, track, beat, eventIndex: 0,
       points: 0, combo: 0, best: 0, hit: 0, perfect: 0
@@ -699,7 +738,10 @@ function hit(lane) {
 }
 
 byId('start').addEventListener('click', start);
-byId('stop').addEventListener('click', () => stop(false));
+byId('stop').addEventListener('click', () => {
+  stop(false);
+  returnToSongs();
+});
 pads.forEach((pad, lane) => {
   pad.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
@@ -752,26 +794,29 @@ const sparks = Array.from({ length: 70 }, (_, i) => ({
   size: 1 + i % 3
 }));
 
-function drawTrack(width, height, horizon, line, laneX, now, cameraVisible) {
-  const sky = paint.createLinearGradient(0, 0, 0, height);
-  sky.addColorStop(0, cameraVisible ? '#13103315' : '#0b0b24');
-  sky.addColorStop(1, cameraVisible ? '#18103666' : '#241140');
-  paint.fillStyle = sky;
-  paint.fillRect(0, 0, width, height);
+function drawTrack(width, height, horizon, line, laneX, now, cameraVisible, floorView = false) {
+  if (!floorView) {
+    const sky = paint.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, cameraVisible ? '#13103315' : '#0b0b24');
+    sky.addColorStop(1, cameraVisible ? '#18103666' : '#241140');
+    paint.fillStyle = sky;
+    paint.fillRect(0, 0, width, height);
 
-  const light = paint.createRadialGradient(width / 2, horizon, 0, width / 2, horizon, width * .48);
-  light.addColorStop(0,'#dcb5ff');
-  light.addColorStop(.12,'#9255ff66');
-  light.addColorStop(1,'#622dd800');
-  paint.fillStyle = light;
-  paint.fillRect(0, 0, width, height);
+    const light = paint.createRadialGradient(width / 2, horizon, 0, width / 2, horizon, width * .48);
+    light.addColorStop(0,'#dcb5ff');
+    light.addColorStop(.12,'#9255ff66');
+    light.addColorStop(1,'#622dd800');
+    paint.fillStyle = light;
+    paint.fillRect(0, 0, width, height);
+
+  }
 
   const edge = (index, depth) => width / 2 + (index - colors.length / 2) * width * (.061 + .128 * depth);
   for (let i = 0; i < colors.length; i++) {
     const lane = paint.createLinearGradient(0, horizon, 0, line);
-    lane.addColorStop(0, '#211a4300');
+    lane.addColorStop(0, floorView ? colors[i] + '15' : '#211a4300');
     lane.addColorStop(.7, colors[i] + '36');
-    lane.addColorStop(1, colors[i] + '60');
+    lane.addColorStop(1, colors[i] + (floorView ? '52' : '60'));
     polygon([[edge(i,0),horizon],[edge(i+1,0),horizon],[edge(i+1,1),line],[edge(i,1),line]], lane);
   }
   for (let i = 0; i <= colors.length; i++) {
@@ -790,25 +835,17 @@ function drawTrack(width, height, horizon, line, laneX, now, cameraVisible) {
     paint.fillStyle = star.size === 3 ? '#bd9ffca0' : '#a7ebff63';
     paint.fillRect(x, y, star.size === 3 ? 2 : 1, star.size);
   }
-  paint.fillStyle = '#0c0b20e6';
-  paint.fillRect(0, line - 1, width, height - line + 1);
-  paint.fillStyle = '#d1bbffb0';
-  paint.fillRect(0, line, width, 1);
+  if (!floorView) {
+    paint.fillStyle = '#0c0b20e6';
+    paint.fillRect(0, line - 1, width, height - line + 1);
+  }
+  const inset = floorView ? width * .0275 : 0;
+  paint.fillStyle = '#e3d4ffd9';
+  paint.fillRect(inset, line - 1, width - 2 * inset, floorView ? 3 : 1);
   pads.forEach((pad, lane) => {
     const active = flashUntil[lane] > now;
     pad.classList.toggle('active', active);
     capsule(laneX(lane), line, width * .155, 22, colors[lane], active);
-  });
-}
-
-// The clear canvas lets the camera view show through the five AR lanes.
-function drawOpenTrack(width, line, laneX, now) {
-  paint.fillStyle = '#e8dcffb8';
-  paint.fillRect(width * .038, line - 1, width * .924, 2);
-  pads.forEach((pad, lane) => {
-    const active = flashUntil[lane] > now;
-    pad.classList.toggle('active', active);
-    capsule(laneX(lane), line, width * .15, 22, colors[lane], active);
   });
 }
 
@@ -889,9 +926,21 @@ function expireNotes(time) {
   }
 }
 
+function updateCardTracking(now, width, height) {
+  scanCard(now, width, height);
+  const message = now - lastSeen < 350
+    ? '카드 인식 중 · 노트가 판정선에 닿을 때 아래 버튼을 누르세요.'
+    : 'AR 카드를 찾는 중이에요. 카드 전체를 카메라에 보여 주세요.';
+  if (status.textContent !== message) status.textContent = message;
+}
+
 function frame(now, immersive = false) {
   if (!immersive) requestAnimationFrame(frame);
-  if ((floor && !immersive) || byId('playView').hidden) return;
+  if (floor && !immersive) return;
+  if (byId('gameView').hidden) {
+    if (stream) updateCardTracking(now, 600, 360);
+    return;
+  }
   const width = immersive ? 600 : stage.clientWidth;
   const height = immersive ? 360 : stage.clientHeight;
   const scale = immersive ? 1 : Math.min(devicePixelRatio || 1, 2);
@@ -904,23 +953,13 @@ function frame(now, immersive = false) {
   paint.setTransform(scale, 0, 0, scale, 0, 0);
   paint.clearRect(0, 0, width, height);
 
-  if (stream) {
-    scanCard(now, width, height);
-    const message = now - lastSeen < 350
-      ? '카드 인식 중 · 노트가 판정선에 닿을 때 아래 버튼을 누르세요.'
-      : 'AR 카드를 찾는 중이에요. 카드 전체를 카메라에 보여 주세요.';
-    if (status.textContent !== message) status.textContent = message;
-  }
+  if (stream) updateCardTracking(now, width, height);
   const horizon = height * .16;
   const line = height - 35;
   const laneX = lane => width / 2 + (lane - 2) * width * .189;
   const cardVisible = Boolean(stream && now - lastSeen < 350 && anchor);
   const origin = cardVisible ? anchor : { x: width / 2, y: horizon };
-  if (immersive) {
-    drawOpenTrack(width, line, laneX, now);
-  } else {
-    drawTrack(width, height, horizon, line, laneX, now, Boolean(stream));
-  }
+  drawTrack(width, height, horizon, line, laneX, now, Boolean(stream), immersive);
   if (cardVisible) {
     paint.beginPath();
     paint.arc(origin.x, origin.y, 18, 0, Math.PI * 2);
@@ -1072,10 +1111,13 @@ function makeFloorRenderer(gl) {
         }
         const halfWidth = target.halfWidth;
         const bottom = .09 * rise;
-        const top = bottom + 2 * halfWidth * game.height / game.width * rise;
+        const length = 2 * halfWidth * game.height / game.width * rise;
+        // Lean the board back so a downward-facing phone sees more of the track.
+        const top = bottom + length * .77;
+        const farEdge = .006 - length * .64;
         quad([
           p(-halfWidth,bottom,.006), p(halfWidth,bottom,.006),
-          p(-halfWidth,top,.006), p(halfWidth,top,.006)
+          p(-halfWidth,top,farEdge), p(halfWidth,top,farEdge)
         ]);
       }
     },
@@ -1119,7 +1161,7 @@ function renderFloor(now, xrFrame) {
         const distance = Math.hypot(current.target.x - eye.x, current.target.y - eye.y, current.target.z - eye.z);
         const horizontalProjection = Math.max(1, ...viewer.views.map(view => Math.abs(view.projectionMatrix[0])));
         // Choose a compact width at placement and keep that physical width while playing.
-        current.target.halfWidth = Math.min(.30, distance * .48 / horizontalProjection);
+        current.target.halfWidth = Math.min(.52, distance * .76 / horizontalProjection);
         break;
       }
     }
@@ -1131,7 +1173,7 @@ function renderFloor(now, xrFrame) {
     floorMessage('바닥을 다시 비춰 위치를 찾고 있어요.');
     stop(false);
   } else {
-    floorMessage('판정선의 다섯 칸이 보이도록 휴대폰을 비추고 박자에 맞춰 아래 버튼을 누르세요.');
+    floorMessage(session ? '박자에 맞춰 아래 버튼을 누르세요.' : '다섯 칸이 모두 보이면 곡 시작을 누르세요.');
   }
   frame(now, true);
   const rise = current.board ? 1 - (1 - Math.min(1, Math.max(0, now - current.placedAt) / 420)) ** 3 : 0;
@@ -1148,6 +1190,7 @@ function finishFloor(xr) {
   stop(false);
   document.documentElement.classList.remove('xr');
   main.classList.remove('xr-active');
+  returnToSongs();
   floorMessage('바닥 AR이 종료됐어요. 다시 시작하거나 화면 모드에서 연습할 수 있어요.');
   updateButtons();
 }
@@ -1187,6 +1230,7 @@ floorButton.addEventListener('click', async () => {
     floor = { xr, renderer, layer, local, hits };
     document.documentElement.classList.add('xr');
     main.classList.add('xr-active');
+    showGame(true);
     updateFloorControls();
     xr.requestAnimationFrame(renderFloor);
   } catch {
