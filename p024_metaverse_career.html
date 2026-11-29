@@ -54,6 +54,7 @@
         article { padding: clamp(20px, 4vw, 36px); min-width: 0; }
         .tag { color: var(--accent); font-size: 14px; font-weight: 750; letter-spacing: .04em; }
         #detail h2 { font-size: clamp(25px, 3.5vw, 36px); margin-block: 8px; overflow-wrap: anywhere; }
+        #detail h2:focus { outline: none; }
         .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-block: 24px; }
         .art { border-radius: 12px; overflow: hidden; background: #e6eeeb; }
         .art img, .art svg { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
@@ -940,7 +941,7 @@
             detail.innerHTML = `
                 <button class="back" type="button">← 직업 목록</button>
                 <div class="tag">CAREER ${String(job.id).padStart(2,'0')} · ${job.type}</div>
-                <h2 id="job-${job.id}" tabindex="-1">${escapeHtml(job.name)}</h2>
+                <h2 tabindex="-1">${escapeHtml(job.name)}</h2>
                 <p class="muted">${escapeHtml(job.en)}</p>
                 <div class="intro">
                     <div class="art">${art}</div>
@@ -990,12 +991,25 @@
             else renderDetail(null);
         }
 
+        function setJobUrl(id) {
+            const url = new URL(location.href);
+            url.hash = '';
+            if (id) url.searchParams.set('job', id);
+            else url.searchParams.delete('job');
+            history.replaceState(null, '', url);
+        }
+
         function openHash() {
-            const match = location.hash.match(/^#job-(\d+)$/);
-            if (match && jobs.some(job => job.id === Number(match[1]))) {
+            const legacy = location.hash.match(/^#job-(\d+)$/);
+            const id = Number(new URLSearchParams(location.search).get('job') || legacy?.[1]);
+            if (jobs.some(job => job.id === id)) {
                 selected = '전체';
                 search.value = '';
-                selectJob(Number(match[1]));
+                selectJob(id);
+                if (legacy) setJobUrl(id);
+                // 외부 링크로 진입할 때 페이지 최상단 표시
+                window.scrollTo(0, 0);
+                requestAnimationFrame(() => window.scrollTo(0, 0));
             } else {
                 document.body.classList.remove('show-detail');
             }
@@ -1012,12 +1026,12 @@
             const button = event.target.closest('[data-id]');
             if (!button) return;
             selectJob(Number(button.dataset.id));
-            history.replaceState(null, '', '#job-' + activeId);
+            setJobUrl(activeId);
         });
         detail.addEventListener('click', event => {
             if (event.target.closest('.back')) {
                 document.body.classList.remove('show-detail');
-                history.replaceState(null, '', location.pathname + location.search);
+                setJobUrl(null);
                 list.querySelector('[aria-current="true"]')?.focus();
             }
             const button = event.target.closest('[data-step]');
@@ -1025,13 +1039,14 @@
                 const index = visible.findIndex(job => job.id === activeId) + Number(button.dataset.step);
                 if (visible[index]) {
                     selectJob(visible[index].id);
-                    history.replaceState(null, '', '#job-' + activeId);
+                    setJobUrl(activeId);
                 }
             }
         });
         selectJob(1, false);
         openHash();
         window.addEventListener('hashchange', openHash);
+        window.addEventListener('popstate', openHash);
     </script>
 </body>
 </html>
