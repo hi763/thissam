@@ -131,6 +131,29 @@
             .filters button { padding-inline: 11px; }
             .job-button { font-size: 16px; }
         }
+        /* PC 직업 목록 스크롤 개선 */
+        @media (min-width: 851px) {
+            .layout > aside {
+                position: sticky;
+                top: 20px;
+                max-height: calc(100vh - 40px);
+                max-height: calc(100dvh - 40px);
+                display: flex;
+                flex-direction: column;
+            }
+            .layout > aside > :not(.job-list) {
+                flex-shrink: 0;
+            }
+            .job-list {
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior-y: contain;
+                scrollbar-gutter: stable;
+                scrollbar-width: thin;
+                scrollbar-color: var(--accent) #e5eeea;
+                padding: 4px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -497,9 +520,24 @@
             activeId = id;
             renderList();
             renderDetail(job);
+            // PC 직업 목록: 선택한 직업이 보이도록 목록 내부만 이동
+            if (window.matchMedia('(min-width: 851px)').matches) {
+                const current = list.querySelector('[aria-current="true"]');
+                if (current) {
+                    const itemRect = current.getBoundingClientRect();
+                    const listRect = list.getBoundingClientRect();
+                    if (itemRect.top < listRect.top) {
+                        list.scrollTop += itemRect.top - listRect.top - 4;
+                    } else if (itemRect.bottom > listRect.bottom) {
+                        list.scrollTop += itemRect.bottom - listRect.bottom + 4;
+                    }
+                }
+            }
             if (open) {
                 document.body.classList.add('show-detail');
-                window.scrollTo(0, 0);
+                if (window.matchMedia('(max-width: 850px)').matches) {
+                    window.scrollTo(0, 0);
+                }
                 detail.querySelector('h2').focus({preventScroll:true});
             }
         }
