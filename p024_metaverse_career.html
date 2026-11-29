@@ -184,17 +184,42 @@
         // 직업 데이터: imageUrl에는 이미지 주소 또는 상대 경로를 입력합니다.
         // imageLink는 이미지 클릭 시 열리는 선택적 링크입니다.
         // 두 값이 비어 있으면 기존 SVG 일러스트를 사용합니다.
+        // 목록 항목은 배열로 작성: 따옴표 안의 쉼표는 그대로 표시됩니다.
         const jobs = [
             {
                 "name": "메타버스 전문가",
                 "type": "기획",
                 "en": "Metaverse Specialist",
-                "desc": "가상세계 서비스의 방향과 운영 전략을 설계합니다.",
-                "work": "플랫폼 분석, 서비스 기획, 협업 관리",
-                "example": "가상 박람회 기획",
-                "major": "경영학과, 컴퓨터공학과, 콘텐츠학과",
-                "skill": "기획력, 기술 이해, 소통",
-                "related": "XR 서비스 기획자, IT 프로젝트 매니저, 디지털 전환 컨설턴트",
+                "desc": "메타버스 기술과 산업 전반을 이해하고, 기업이나 기관의 목적에 맞는 가상세계 서비스와 콘텐츠를 기획하는 전문가입니다.",
+                "work": [
+                    "메타버스 플랫폼 및 기술 분석",
+                    "가상공간 서비스 기획 및 운영 전략 수립",
+                    "기업과 기관의 메타버스 도입 지원",
+                    "새로운 메타버스 비즈니스 모델 개발",
+                    "개발자, 디자이너, 콘텐츠 제작자 간 협업 관리"
+                ],
+                "example": [
+                    "가상 학교",
+                    "가상 박람회",
+                    "가상 기업 홍보관 기획"
+                ],
+                "major": [
+                    "경영학과",
+                    "컴퓨터공학과",
+                    "메타버스콘텐츠학과",
+                    "디지털콘텐츠학과"
+                ],
+                "skill": [
+                    "기획력",
+                    "기술 이해력",
+                    "의사소통 능력",
+                    "산업 분석 능력"
+                ],
+                "related": [
+                    "XR 서비스 기획자",
+                    "IT 프로젝트 매니저",
+                    "디지털 전환 컨설턴트"
+                ],
                 "id": 1,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 65 L50 30 L80 65 M50 30 V85 M20 65 H80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 01</text></svg>",
                 "imageUrl": "images/career/career_01.webp",
@@ -204,12 +229,35 @@
                 "name": "아바타 디자이너",
                 "type": "디자인",
                 "en": "Avatar Designer",
-                "desc": "가상세계에서 사용자를 대신하는 캐릭터를 디자인합니다.",
-                "work": "캐릭터 모델링, 의상 제작, 표정 설계",
-                "example": "가상 패션 아이템 제작",
-                "major": "패션디자인학과, 애니메이션학과",
-                "skill": "색채 감각, 3D 모델링",
-                "related": "3D 캐릭터 디자이너, 디지털 패션 디자이너, 애니메이터",
+                "desc": "가상세계에서 사용자를 대신하는 아바타의 외형, 의상, 액세서리, 표정 및 움직임 등을 디자인하는 전문가입니다.",
+                "work": [
+                    "2D·3D 아바타 캐릭터 모델링",
+                    "가상 의상 및 액세서리 제작",
+                    "캐릭터의 표정과 움직임 설계",
+                    "사용자 맞춤형 아바타 제작",
+                    "디지털 패션 아이템 개발 및 판매"
+                ],
+                "example": [
+                    "가상 패션 아이템 제작",
+                    "버튜얼 유튜버 캐릭터 제작"
+                ],
+                "major": [
+                    "패션디자인학과",
+                    "애니메이션학과",
+                    "캐릭터디자인학과",
+                    "게임크랙픽학과"
+                ],
+                "skill": [
+                    "창의력",
+                    "색채 감각",
+                    "3D 모델링",
+                    "캐릭터 디자인"
+                ],
+                "related": [
+                    "3D 캐릭터 디자이너",
+                    "디지털 패션 디자이너",
+                    "애니메이터"
+                ],
                 "id": 2,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35 40 A15 15 0 1 1 65 40 A15 15 0 1 1 35 40 M20 85 Q50 48 80 85\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 02</text></svg>",
                 "imageUrl": "images/career/career_02.webp",
@@ -219,12 +267,36 @@
                 "name": "메타버스 건축가·월드 빌더",
                 "type": "디자인",
                 "en": "World Builder",
-                "desc": "사람들이 활동할 가상 공간을 설계합니다.",
-                "work": "공간 모델링, 조명, 이동 경로 설계",
-                "example": "가상 콘서트장 제작",
-                "major": "건축학과, 공간디자인학과",
-                "skill": "공간지각, 창의력",
-                "related": "3D 환경 아티스트, 레벨 디자이너, 건축 시각화 전문가",
+                "desc": "메타버스에서 사람들이 생활하고 활동할 수 있는 건물, 도시, 자연환경, 게임 공간 등의 가상세계를 설계하고 제작하는 전문가입니다.",
+                "work": [
+                    "가상 건축물과 도시 설계",
+                    "메타버스 월드 및 게임 맵 제작",
+                    "가상 공연장, 전시관, 학교 제작, 공간 모델링",
+                    "가상공간의 조명과 배경 디자인",
+                    "사용자의 이동 경로와 공간 구조 설계"
+                ],
+                "example": [
+                    "가상 콘서트장 제작",
+                    "로블록스 월드",
+                    "메타버스 캠퍼스 제작"
+                ],
+                "major": [
+                    "건축학과",
+                    "공간디자인학과",
+                    "게임공학과",
+                    "실내건축학과"
+                ],
+                "skill": [
+                    "공간지각 능력",
+                    "창의력",
+                    "3D 모델링",
+                    "공간 설계"
+                ],
+                "related": [
+                    "3D 환경 아티스트",
+                    "레벨 디자이너",
+                    "건축 시각화 전문가"
+                ],
                 "id": 3,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 80 V40 H38 V80 M38 80 V15 H65 V80 M65 80 V50 H88 V80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 03</text></svg>",
                 "imageUrl": "images/career/career_03.webp",
@@ -234,12 +306,37 @@
                 "name": "메타버스 개발자",
                 "type": "기술",
                 "en": "Metaverse Developer",
-                "desc": "가상세계가 실제로 작동하도록 프로그램을 개발합니다.",
-                "work": "상호작용 구현, 네트워크 개발, 오류 개선",
-                "example": "VR 게임 제작",
-                "major": "컴퓨터공학과, 소프트웨어학과",
-                "skill": "코딩, 논리적 사고",
-                "related": "XR 개발자, 게임 프로그래머, 웹 개발자",
+                "desc": "메타버스 플랫폼과 가상현실 서비스를 실제로 작동할 수 있도록 프로그램과 시스템을 개발하는 전문가입니다.",
+                "work": [
+                    "메타버스 플랫폼 및 애플리케이션 개발",
+                    "AR·VR 콘텐츠 프로그래밍",
+                    "아바타 움직임 및 상호작용 구현",
+                    "다중 사용자 접속 시스템 개발",
+                    "AI, 센서, 모션 인식 기술 연동",
+                    "네트워크 개발",
+                    "프로그램 오류 수정 및 성능 개선"
+                ],
+                "example": [
+                    "VR 게임 개발 제작",
+                    "AI 손 인식 게임 제작", 
+                    "가상 회의 시스템 개발"
+                ],
+                "major": [
+                    "컴퓨터공학과",
+                    "소프트웨어학과",
+                    "게임공학과",
+                    "인공지능학과"
+                ],
+                "skill": [
+                    "코딩(프로그래밍)",
+                    "논리적 사고",
+                    "문제 해결 능력"
+                ],
+                "related": [
+                    "XR 개발자",
+                    "게임 프로그래머",
+                    "웹 개발자"
+                ],
                 "id": 4,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35 30 L12 50 L35 70 M65 30 L88 50 L65 70 M57 20 L43 80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 04</text></svg>",
                 "imageUrl": "images/career/career_04.webp",
@@ -249,12 +346,38 @@
                 "name": "메타버스 마케터",
                 "type": "기획",
                 "en": "Metaverse Marketer",
-                "desc": "가상공간에서 브랜드와 상품을 홍보합니다.",
-                "work": "캠페인 기획, 고객 반응 분석, 홍보 콘텐츠 제작",
-                "example": "가상 팝업스토어",
-                "major": "광고홍보학과, 경영학과",
-                "skill": "트렌드 분석, 기획력",
-                "related": "디지털 마케터, 브랜드 매니저, 광고 기획자",
+                "desc": "메타버스 플랫폼과 가상공간을 활용하여 기업의 브랜드, 제품, 서비스를 홍보하고 소비자와 소통하는 전문가입니다.",
+                "work": [
+                    "메타버스 브랜드 홍보 전략 수립",
+                    "가상 팝업스토어 및 이벤트 기획",
+                    "가상 상품 및 디지털 굿즈 홍보", 
+                    "캠페인 기획",
+                    "아바타를 활용한 광고 홍보 콘텐츠 제작",
+                    "이용자(고객) 반응과 마케팅 효과 분석"
+                ],
+                "example": [
+                    "가상 팝업스토어",
+                    "가상 패션쇼",
+                    "가상 신체품 발표회",
+                    "브랜드 체험 공간 운영"
+                ],
+                "major": [
+                    "광고홍보학과",
+                    "경영학과",
+                    "미디어커뮤니케이션학과",
+                    "마케팅 관련 학과"
+                ],
+                "skill": [
+                    "트렌드 분석",
+                    "콘텐츠 기획력",
+                    "소비자 이해",
+                    "창의력"                
+                ],
+                "related": [
+                    "디지털 마케터",
+                    "브랜드 매니저",
+                    "광고 기획자"
+                ],
                 "id": 5,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 60 L65 25 V75 Z M25 60 L35 85\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 05</text></svg>",
                 "imageUrl": "images/career/career_05.webp",
@@ -264,27 +387,77 @@
                 "name": "메타버스 커뮤니티 매니저",
                 "type": "소통",
                 "en": "Community Manager",
-                "desc": "가상세계의 이용자가 안전하고 즐겁게 활동하도록 돕습니다.",
-                "work": "행사 운영, 갈등 조정, 이용자 지원",
-                "example": "가상 팬미팅 운영",
-                "major": "사회학과, 미디어커뮤니케이션학과",
-                "skill": "소통, 갈등 조정",
-                "related": "게임 운영 매니저, 콘텐츠 모더레이터, CX 매니저",
+                "desc": "메타버스 플랫폼에서 이용자들이 원활하게 소통하고 안전하고 즐겁게 활동할 수 있도록 커뮤니티를 운영하고 관리하는 전문가입니다.",
+                "work": [
+                    "가상 커뮤니티 운영 및 이용자 관리",
+                    "온라인 행사와 이벤트 기획",
+                    "이용자 의견 수집 및 서비스 개선",
+                    "이용 규칙 관리 및 갈등 조정",
+                    "신규 이용자의 플랫폼 적응 지원",
+                    "사이버 괴롭힘 등 부적절한 행동 대응"
+                ],
+                "example": [
+                    "가상 팬미팅 운영",
+                    "게임 커뮤니티 관리",
+                    "메타버스 축제 진행"
+                ],
+                "major": [
+                    "사회학과",
+                    "미디어커뮤니케이션학과",
+                    "경영학과",
+                    "문화콘텐츠학과"
+                ],
+                "skill": [
+                    "의사소통 능력",
+                    "갈등 조정",
+                    "행사 기획",
+                    "디지털 윤리"
+                ],
+                "related": [
+                    "게임 운영 매니저",
+                    "콘텐츠 모더레이터",
+                    "CX 매니저"
+                ],
                 "id": 6,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 25 H85 V70 H45 L25 88 V70 H15 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 06</text></svg>",
                 "imageUrl": "images/career/career_06.webp",
                 "imageLink": ""
             },
             {
-                "name": "가상 경제 전문가",
+                "name": "가상 경제 전문가(디지털 자산 관리)",
                 "type": "분석",
                 "en": "Virtual Economy Specialist",
-                "desc": "가상세계의 경제와 디지털 자산을 분석하고 관리합니다.",
-                "work": "가격 및 보상 설계, 거래 동향 분석, 위험 관리",
-                "example": "게임 아이템 가격 설정",
-                "major": "경제학과, 금융공학과",
-                "skill": "데이터 분석, 경제 지식",
-                "related": "게임 경제 기획자, 디지털 자산 분석가, 핀테크 기획자",
+                "desc": "가상세계에서 거래되는 디지털 자산의 가치를 분석하고 경제활동과 거래 시스템을 기획·관리하는 전문가입니다.",
+                "work": [
+                    "가격 및 보상 설계",
+                    "디지털 상품 및 가상 자산 관리",
+                    "가상화폐와 게임 아이템의 경제 시스템 설계",
+                    "디지털 자산의 가치 및 거래 동향 분석",
+                    "가상세계의 수익 모델 개발",
+                    "디지털 자산 거래 위험 분석 및 사기 예방"
+                ],
+                "example": [
+                    "게임 아이템 가격 설정",
+                    "가상 부동산 관리",
+                    "디지털 상품 판매 전략"
+                ],
+                "major": [
+                    "경제학과",
+                    "경영학과",
+                    "금융공학과",
+                    "핀테크 관련 학과"
+                ],
+                "skill": [
+                    "데이터 분석",
+                    "경제 지식 분석",
+                    "금융 지식",
+                    "위험 관리"
+                ],
+                "related": [
+                    "게임 경제 기획자",
+                    "디지털 자산 분석가",
+                    "핀테크 기획자"
+                ],
                 "id": 7,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 80 V55 H32 V80 M40 80 V35 H57 V80 M65 80 V15 H82 V80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 07</text></svg>",
                 "imageUrl": "images/career/career_07.webp",
@@ -294,12 +467,37 @@
                 "name": "가상 환경 UX/UI 디자이너",
                 "type": "디자인",
                 "en": "Spatial UX/UI Designer",
-                "desc": "가상공간의 화면과 조작 경험을 편리하게 설계합니다.",
-                "work": "메뉴 설계, 사용자 테스트, 접근성 개선",
-                "example": "VR 게임 조작 화면 개선",
-                "major": "산업디자인학과, 시각디자인학과",
-                "skill": "관찰력, 디자인, 사용자 중심 사고",
-                "related": "UX 디자이너, 인터랙션 디자이너, 접근성 전문가",
+                "desc": "가상현실과 증강현실에서 사용자가 쉽고 편리하게 콘텐츠를 이용할 수 있도록 화면, 메뉴, 조작 방법 및 사용자 경험을 설계하는 전문가입니다.",
+                "work": [
+                    "가상공간의 메뉴와 인터페이스 디자인",
+                    "손동작, 시선, 음성 기반 조작 방식 설계",
+                    "사용자의 이동 및 상호작용 경험 설계",
+                    "사용자 편의성과 접근성 개선",
+                    "VR 멀미와 사용 피로도를 줄이기 위한 디자인",
+                    "사용자 테스트 및 서비스 개선"
+                ],
+                "example": [
+                    "VR 게임 조작 화면 개선",
+                    "AR 안내 화면",
+                    "공간 컴퓨팅 인터페이스 설계"
+                ],
+                "major": [
+                    "산업디자인학과",
+                    "시각디자인학과",
+                    "UX디자인 관련 학과",
+                    "컴퓨터공학과"
+                ],
+                "skill": [
+                    "관찰력",
+                    "디자인 감각",
+                    "사용자 중심 사고",
+                    "문제 해결 능력"
+                ],
+                "related": [
+                    "UX 디자이너",
+                    "인터랙션 디자이너",
+                    "접근성 전문가"
+                ],
                 "id": 8,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 18 H88 V82 H12 Z M12 35 H88 M30 48 H70 V68 H30 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 08</text></svg>",
                 "imageUrl": "images/career/career_08.webp",
@@ -309,12 +507,39 @@
                 "name": "메타버스 콘텐츠 크리에이터",
                 "type": "창작",
                 "en": "XR Content Creator",
-                "desc": "가상세계에서 경험할 수 있는 콘텐츠를 제작합니다.",
-                "work": "영상, 공연, 체험 콘텐츠 기획 및 제작",
-                "example": "VR 여행 콘텐츠",
-                "major": "영상콘텐츠학과, 문화콘텐츠학과",
-                "skill": "스토리텔링, 영상 제작",
-                "related": "VR 콘텐츠 제작자, 버추얼 유튜버, 공연 기획자",
+                "desc": "메타버스와 AR·VR 기술을 활용하여 사람들이 즐기거나 체험할 수 있는 영상, 게임, 공연, 교육 등의 디지털 콘텐츠를 제작하는 전문가입니다.",
+                "work": [
+                    "영상, 공연, 체험 콘텐츠 기획 및 제작",
+                    "VR·AR 체험 콘텐츠 제작",
+                    "가상세계 기반 영상 및 방송 제작",
+                    "버추얼 캐릭터를 활용한 콘텐츠 제작",
+                    "교육 및 직업 체험 콘텐츠 제작",
+                    "가상 공연 및 전시 콘텐츠 기획",
+                    "이용자 반응에 따른 콘텐츠 개선"
+                ],
+                "example": [
+                    "VR 여행 콘텐츠",
+                    "버추얼 유튜버",
+                    "가상 콘서트",
+                    "AR 교육 콘텐츠"
+                ],
+                "major": [
+                    "영상콘텐츠학과",
+                    "문화콘텐츠학과",
+                    "방송영상학과",
+                    "게임학과"
+                ],
+                "skill": [
+                    "스토리텔링",
+                    "영상 제작",
+                    "창의력",
+                    "콘텐츠 기획"
+                ],
+                "related": [
+                    "VR 콘텐츠 제작자",
+                    "버추얼 유튜버",
+                    "공연 기획자"
+                ],
                 "id": 9,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 25 H88 V80 H12 Z M42 38 L65 53 L42 68 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 09</text></svg>",
                 "imageUrl": "images/career/career_09.webp",
@@ -324,12 +549,40 @@
                 "name": "AI 활용 크리에이터",
                 "type": "창작",
                 "en": "AI Content Creator",
-                "desc": "생성형 AI로 이미지, 영상, 음악 등 콘텐츠를 제작합니다.",
-                "work": "프롬프트 설계, 결과 편집, 권리 검토",
-                "example": "AI 음악 리듬 게임 제작",
-                "major": "인공지능학과, 영상디자인학과",
-                "skill": "창의력, AI 리터러시",
-                "related": "AI 영상 제작자, AI 음악 크리에이터, 콘텐츠 디렉터",
+                "desc": "생성형 인공지능을 활용하여 이미지, 영상, 음악, 캐릭터, 게임 등 다양한 디지털 콘텐츠를 기획하고 제작하는 전문가입니다.",
+                "work": [
+                    "AI 이미지 및 영상 콘텐츠 제작",
+                    "AI 캐릭터 및 가상 인플루언서 제작",
+                    "AI 음악과 음성 콘텐츠 제작",
+                    "프롬프트 작성 및 결과물 개선",
+                    "AI 기반 게임과 인터랙티브 콘텐츠 제작",
+                    "결과 편집",
+                    "생성형 AI 콘텐츠의 저작권 및 윤리 검토"
+                ],
+                "example": [
+                    "AI 음악 리듬 게임 제작",
+                    "AI 웹툰",
+                    "AI 뮤직비디오",
+                    "AI 광고",
+                    "AI 캐릭터 영상"
+                ],
+                "major": [
+                    "인공지능학과",
+                    "영상디자인학과",
+                    "디지털콘텐츠학과",
+                    "미디어학과"
+                ],
+                "skill": [
+                    "창의력",
+                    "AI 리터러시",
+                    "프롬프트 활용",
+                    "콘텐츠 기획"
+                ],
+                "related": [
+                    "AI 영상 제작자",
+                    "AI 음악 크리에이터",
+                    "콘텐츠 디렉터"
+                ],
                 "id": 10,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 12 L60 40 L88 50 L60 60 L50 88 L40 60 L12 50 L40 40\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 10</text></svg>",
                 "imageUrl": "images/career/career_10.webp",
@@ -339,12 +592,36 @@
                 "name": "디지털 트윈 전문가",
                 "type": "분석",
                 "en": "Digital Twin Specialist",
-                "desc": "현실의 시설과 시스템을 디지털 모델로 구현하고 분석합니다.",
-                "work": "센서 데이터 연동, 시뮬레이션, 상태 분석",
-                "example": "스마트 공장 고장 예측",
-                "major": "산업공학과, 기계공학과",
-                "skill": "데이터 분석, 모델링",
-                "related": "GIS 전문가, BIM 전문가, 시뮬레이션 엔지니어",
+                "desc": "현실의 건물, 도시, 공장, 기계 등을 디지털 공간에 복제하고 분석하는 전문가입니다.",
+                "work": [
+                    "센서 데이터 연동(현실 데이터 연동)",
+                    "（가상）시뮬레이션",
+                    "시설관리",
+                    "사고 및 고장 예측",
+                    "상태 분석"
+                ],
+                "example": [
+                    "스마트 공장 고장 예측",
+                    "스마트시티",
+                    "스마트팩토리",
+                    "가상 교통 시뮬레이션"
+                ],
+                "major": [
+                    "산업공학과",
+                    "기계공학과",
+                    "도시공학과",
+                    "컴퓨터공학과"
+                ],
+                "skill": [
+                    "데이터 분석",
+                    "시뮬레이션",
+                    "(3D) 모델링"
+                ],
+                "related": [
+                    "GIS 전문가",
+                    "BIM 전문가",
+                    "시뮬레이션 엔지니어"
+                ],
                 "id": 11,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 10 L85 30 V70 L50 90 L15 70 V30 Z M15 30 L50 50 L85 30 M50 50 V90\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 11</text></svg>",
                 "imageUrl": "images/career/career_11.webp",
@@ -354,12 +631,34 @@
                 "name": "XR 교육 콘텐츠 개발자",
                 "type": "소통",
                 "en": "XR Education Developer",
-                "desc": "몰입형 기술로 효과적인 학습 경험을 제작합니다.",
-                "work": "교수설계, 가상 실험 개발, 학습 효과 분석",
-                "example": "VR 역사 체험",
-                "major": "교육공학과, 컴퓨터교육과",
-                "skill": "교육 기획, XR 활용",
-                "related": "에듀테크 개발자, 교수설계 전문가, 디지털 교육 강사",
+                "desc": "AR·VR·MR 기술을 활용하여 학습자가 직접 경험(몰입형 기술)하며 배울 수 있는 교육 콘텐츠를 만드는 전문가입니다.",
+                "work": [
+                    "교수설계",
+                    "교육용 게임 제작",
+                    "가상 실험실 설계 개발",
+                    "직업 체험 프로그램 개발",
+                    "학습 효과 분석"
+                ],
+                "example": [
+                    "VR 역사 체험",
+                    "가상 과학실험",
+                    "AR 인체 탐험"
+                ],
+                "major": [
+                    "교육공학과",
+                    "컴퓨터교육과",
+                    "디지털콘텐츠학과"
+                ],
+                "skill": [
+                    "교수설계",
+                    "교육 콘텐츠 기획",
+                    "XR 기술 활용"
+                ],
+                "related": [
+                    "에듀테크 개발자",
+                    "교수설계 전문가",
+                    "디지털 교육 강사"
+                ],
                 "id": 12,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25 Q30 15 50 30 Q70 15 90 25 V80 Q70 70 50 85 Q30 70 10 80 Z M50 30 V85\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 12</text></svg>",
                 "imageUrl": "images/career/career_12.webp",
@@ -369,12 +668,36 @@
                 "name": "모션 캡처 전문가",
                 "type": "기술",
                 "en": "Motion Capture Specialist",
-                "desc": "사람의 움직임을 디지털 캐릭터에 적용합니다.",
-                "work": "동작 기록, 데이터 보정, 캐릭터 연동",
-                "example": "버추얼 아이돌 공연",
-                "major": "애니메이션학과, 컴퓨터공학과",
-                "skill": "동작 이해, 데이터 처리",
-                "related": "리깅 아티스트, 3D 애니메이터, 영상 인식 개발자",
+                "desc": "사람의 신체 움직임과 표정을 디지털 데이터로 변환하여 가상 캐릭터에 적용하는 전문가입니다.",
+                "work": [
+                    "신체 움직임 정보 수집",
+                    "표정 데이터 분석",
+                    "동작 기록",
+                    "모션 데이터 보정",
+                    "캐릭터 연동",
+                    "캐릭터 애니메이션 제작"
+                ],
+                "example": [
+                    "버추얼 아이돌 공연",
+                    "영화 CG 캐릭터",
+                    "게임 캐릭터 움직임"
+                ],
+                "major": [
+                    "애니메이션학과",
+                    "컴퓨터공학과",
+                    "영상학과",
+                    "게임공학과"
+                ],
+                "skill": [
+                    "동작 이해",
+                    "데이터 처리",
+                    "애니메이션"
+                ],
+                "related": [
+                    "리깅 아티스트",
+                    "3D 애니메이터",
+                    "영상 인식 개발자"
+                ],
                 "id": 13,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 12 A10 10 0 1 1 49 12 M50 32 V60 M20 45 L50 40 L80 45 M30 88 L50 60 L70 88\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 13</text></svg>",
                 "imageUrl": "images/career/career_13.webp",
@@ -384,12 +707,38 @@
                 "name": "메타버스 보안 전문가",
                 "type": "분석",
                 "en": "XR Security Specialist",
-                "desc": "가상세계의 계정과 데이터 및 시스템을 보호합니다.",
-                "work": "취약점 분석, 개인정보 보호, 위협 대응",
-                "example": "아바타 계정 도용 예방",
-                "major": "정보보호학과, 컴퓨터공학과",
-                "skill": "보안 지식, 분석력",
-                "related": "정보보안 전문가, 디지털 포렌식 전문가, 개인정보보호 전문가",
+                "desc": "가상세계의 개인정보와 디지털 자산, 이용자 계정 및 시스템을 보호하는 전문가입니다.",
+                "work": [
+                    "해킹 방지",
+                    "취약점 분석",
+                    "개인정보 보호",
+                    "계정 도용 예방",
+                    "보안 시스템 구축",
+                    "위협 분석 및 대응"
+                ],
+                "example": [
+                    "아바타 계정 도용 예방",
+                    "디지털 자산 탈취 예방",
+                    "생체정보 보호"
+                ],
+                "major": [
+                    "정보보호학과",
+                    "컴퓨터공학과",
+                    "사이버보안학과"
+                ],
+                "skill": [
+                    "보안 지식",
+                    "정보보안",
+                    "네트워크",
+                    "프로그래밍",
+                    "분석력",
+                    "디지털 윤리"
+                ],
+                "related": [
+                    "정보보안 전문가",
+                    "디지털 포렌식 전문가",
+                    "개인정보보호 전문가"
+                ],
                 "id": 14,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 10 L85 25 V55 Q80 78 50 90 Q20 78 15 55 V25 Z M34 50 L45 62 L68 38\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 14</text></svg>",
                 "imageUrl": "images/career/career_14.webp",
@@ -399,12 +748,34 @@
                 "name": "버추얼 휴먼 제작 전문가",
                 "type": "창작",
                 "en": "Virtual Human Specialist",
-                "desc": "사람처럼 표현하고 활동하는 디지털 인간을 제작합니다.",
-                "work": "외형 제작, 표정 애니메이션, 음성 연동",
-                "example": "가상 인플루언서 제작",
-                "major": "애니메이션학과, 영상디자인학과",
-                "skill": "캐릭터 디자인, AI 활용",
-                "related": "디지털 휴먼 디자이너, 페이셜 애니메이터, 캐릭터 IP 기획자",
+                "desc": "실제 사람처럼 말하고 움직이며 활동할 수 있는 디지털 인간을 제작하는 전문가입니다.",
+                "work": [
+                    "가상 인간 디자인(외형 제작）",
+                    "표정 및 움직임 애니메이션",
+                    "(AI)음성 연동",
+                    "캐릭터 성격과 세계관 설계"
+                ],
+                "example": [
+                    "가상 인플루언서 제작",
+                    "버추얼 아이돌",
+                    "AI 아나운서"
+                ],
+                "major": [
+                    "애니메이션학과",
+                    "영상디자인학과",
+                    "인공지능학과"
+                ],
+                "skill": [
+                    "캐릭터 디자인",
+                    "AI 활용",
+                    "영상 제작",
+                    "스토리텔링"
+                ],
+                "related": [
+                    "디지털 휴먼 디자이너",
+                    "페이셜 애니메이터",
+                    "캐릭터 IP 기획자"
+                ],
                 "id": 15,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M25 20 H75 V65 L50 85 L25 65 Z M35 42 H42 M58 42 H65 M40 62 H60\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 15</text></svg>",
                 "imageUrl": "images/career/career_15.webp",
@@ -414,12 +785,35 @@
                 "name": "공간 컴퓨팅 개발자",
                 "type": "기술",
                 "en": "Spatial Computing Developer",
-                "desc": "현실 공간과 디지털 콘텐츠의 상호작용을 구현합니다.",
-                "work": "공간 인식, 손·시선 추적, MR 앱 개발",
-                "example": "가상 모니터 구현",
-                "major": "전자공학과, 컴퓨터공학과",
-                "skill": "컴퓨터 비전, 센서, 코딩",
-                "related": "MR 개발자, 컴퓨터 비전 엔지니어, XR 하드웨어 엔지니어",
+                "desc": "현실 공간과 디지털 콘텐츠가 자연스럽게 연결되고 상호작용할 수 있도록 시스템을 개발하는 전문가입니다..",
+                "work": [
+                    "공간 인식 기술 개발",
+                    "가상 물체 배치",
+                    "손·시선 추적",
+                    "MR(혼합현실) 앱 개발"
+                ],
+                "example": [
+                    "혼합현실 업무 공간",
+                    "가상 모니터 구현",
+                    "AR 공간 안내"
+                ],
+                "major": [
+                    "전자공학과",
+                    "컴퓨터공학과",
+                    "인공지능학과",
+                    "로봇공학과"
+                ],
+                "skill": [
+                    "컴퓨터 비전",
+                    "센서 기술",
+                    "코딩",
+                    "3D 프로그래밍"
+                ],
+                "related": [
+                    "MR 개발자",
+                    "컴퓨터 비전 엔지니어",
+                    "XR 하드웨어 엔지니어"
+                ],
                 "id": 16,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 30 L50 12 L85 30 V70 L50 88 L15 70 Z M50 12 V88 M15 30 L85 70 M85 30 L15 70\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 16</text></svg>",
                 "imageUrl": "images/career/career_16.webp",
@@ -429,12 +823,36 @@
                 "name": "실감형 미디어 아티스트",
                 "type": "창작",
                 "en": "Immersive Media Artist",
-                "desc": "예술과 기술을 결합한 몰입형 작품을 제작합니다.",
-                "work": "영상 연출, 인터랙션 설계, 전시 제작",
-                "example": "관람객에 반응하는 전시",
-                "major": "미디어아트학과, 디지털아트학과",
-                "skill": "예술 감각, 공간 연출",
-                "related": "미디어아트 작가, 프로젝션 매핑 아티스트, 공연 영상 디자이너",
+                "desc": "디지털 기술과 예술을 결합하여 관람객이 작품 속에 들어간 것처럼 느끼고 직접 상호작용할 수 있는 콘텐츠를 만드는 전문가입니다.",
+                "work": [
+                    "영상 연출",
+                    "센서 기반 인터랙션 설계",
+                    "실감형 전시 제작",
+                    "미디어아트 디자인",
+                    "가상 예술 공간 제작"
+                ],
+                "example": [
+                    "몰입형 미술관",
+                    "관람객에 반응하는 전시",
+                    "인터랙티브 전시",
+                    "미디어 파사드"
+                ],
+                "major": [
+                    "미디어아트학과",
+                    "디지털아트학과",
+                    "시각디자인학과"
+                ],
+                "skill": [
+                    "예술 감각",
+                    "영상 제작",
+                    "공간 연출",
+                    "기술 활용"
+                ],
+                "related": [
+                    "미디어아트 작가",
+                    "프로젝션 매핑 아티스트",
+                    "공연 영상 디자이너"
+                ],
                 "id": 17,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 70 Q30 10 50 50 T90 30 M10 50 Q30 90 50 50 T90 70\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 17</text></svg>",
                 "imageUrl": "images/career/career_17.webp",
@@ -444,12 +862,35 @@
                 "name": "XR 의료·재활 콘텐츠 개발자",
                 "type": "소통",
                 "en": "XR Healthcare Developer",
-                "desc": "의료교육과 재활을 지원하는 가상 체험을 개발합니다.",
-                "work": "훈련 콘텐츠 설계, 의료진 협업, 안전성 검토",
-                "example": "VR 재활훈련",
-                "major": "의공학과, 의료IT학과",
-                "skill": "안전 설계, 의료기술 이해",
-                "related": "의공학 엔지니어, 재활공학 전문가, 의료 시뮬레이션 개발자",
+                "desc": "가상현실과 증강현실을 활용하여 의료교육, 재활훈련, 환자 지원 등에 필요한 콘텐츠를 개발하는 전문가입니다.",
+                "work": [
+                    "가상 수술 교육 콘텐츠 제작",
+                    "재활훈련 콘텐츠 프로그램 개발 및 설계",
+                    "의료 시뮬레이션 설계",
+                    "의료진 협업",
+                    "사용자 안전성 검토"
+                ],
+                "example": [
+                    "VR 수술교육",
+                    "VR 재활훈련",
+                    "의료진 실습 콘텐츠"
+                ],
+                "major": [
+                    "의공학과",
+                    "의료IT학과",
+                    "컴퓨터 공학과",
+                    "디지털헬스케어 관련 학과"
+                ],
+                "skill": [
+                    "사용자 안전 설계",
+                    "의료기술 이해",
+                    "XR 개발"
+                ],
+                "related": [
+                    "의공학 엔지니어",
+                    "재활공학 전문가",
+                    "의료 시뮬레이션 개발자"
+                ],
                 "id": 18,
                 "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 12 H60 V40 H88 V60 H60 V88 H40 V60 H12 V40 H40 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 18</text></svg>",
                 "imageUrl": "images/career/career_18.webp",
@@ -475,7 +916,7 @@
         function renderList() {
             const query = search.value.trim().toLowerCase();
             visible = jobs.filter(job => {
-                const words = [job.name, job.en, job.type, job.desc, job.major, job.related, job.work].join(' ').toLowerCase();
+                const words = [job.name, job.en, job.type, job.desc, ...job.major, ...job.related, ...job.work].join(' ').toLowerCase();
                 return (selected === '전체' || selected === job.type) && words.includes(query);
             });
             filters.innerHTML = types.map(type => `<button type="button" aria-pressed="${type === selected}">${type}</button>`).join('');
@@ -506,8 +947,8 @@
                     <div><span class="label">어떤 직업인가요?</span><p class="meaning">${escapeHtml(job.desc)}</p></div>
                 </div>
                 <div class="facts">
-                    ${fields.map(([label,key]) => `<section class="fact"><h3>${label}</h3><ul>${job[key].split(',').map(item => `<li>${escapeHtml(item.trim())}</li>`).join('')}</ul></section>`).join('')}
-                    <section class="fact related"><h3>연계 직업</h3><div class="chips">${job.related.split(',').map(item => `<span class="chip">${escapeHtml(item.trim())}</span>`).join('')}</div></section>
+                    ${fields.map(([label,key]) => `<section class="fact"><h3>${label}</h3><ul>${job[key].map(item => `<li>${escapeHtml(item.trim())}</li>`).join('')}</ul></section>`).join('')}
+                    <section class="fact related"><h3>연계 직업</h3><div class="chips">${job.related.map(item => `<span class="chip">${escapeHtml(item.trim())}</span>`).join('')}</div></section>
                 </div>
                 <nav class="pager" aria-label="이전 다음 직업"><button data-step="-1" ${visible.indexOf(job) <= 0 ? 'disabled' : ''}>← 이전 직업</button><button data-step="1" ${visible.indexOf(job) >= visible.length - 1 ? 'disabled' : ''}>다음 직업 →</button></nav>`;
             const img = detail.querySelector('img');
