@@ -64,7 +64,13 @@
         .score.top-score { border: 1px solid #91cbbd; }
         .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
         .job-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
-        .job-card svg { display: block; width: 100%; border-radius: 9px; }
+        .job-card .career-art { overflow: hidden; border-radius: 9px; background: #e6eeeb; }
+        .job-card .career-art img, .job-card .career-art svg {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
         .job-card h3 { font-size: 19px; }
         .job-card a { color: var(--accent); font-weight: 700; margin-top: auto; padding-top: 8px; }
         .notice { max-width: 760px; margin: 18px auto; font-size: 14px; color: var(--muted); }
@@ -162,6 +168,7 @@ const jobs = [
     "skill": "기획력, 기술 이해, 소통",
     "related": "XR 서비스 기획자, IT 프로젝트 매니저, 디지털 전환 컨설턴트",
     "id": 1,
+    "imageUrl": "images/career/career_01.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 65 L50 30 L80 65 M50 30 V85 M20 65 H80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 01</text></svg>"
   },
   {
@@ -175,6 +182,7 @@ const jobs = [
     "skill": "색채 감각, 3D 모델링",
     "related": "3D 캐릭터 디자이너, 디지털 패션 디자이너, 애니메이터",
     "id": 2,
+    "imageUrl": "images/career/career_02.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35 40 A15 15 0 1 1 65 40 A15 15 0 1 1 35 40 M20 85 Q50 48 80 85\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 02</text></svg>"
   },
   {
@@ -188,6 +196,7 @@ const jobs = [
     "skill": "공간지각, 창의력",
     "related": "3D 환경 아티스트, 레벨 디자이너, 건축 시각화 전문가",
     "id": 3,
+    "imageUrl": "images/career/career_03.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 80 V40 H38 V80 M38 80 V15 H65 V80 M65 80 V50 H88 V80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 03</text></svg>"
   },
   {
@@ -201,6 +210,7 @@ const jobs = [
     "skill": "코딩, 논리적 사고",
     "related": "XR 개발자, 게임 프로그래머, 웹 개발자",
     "id": 4,
+    "imageUrl": "images/career/career_04.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35 30 L12 50 L35 70 M65 30 L88 50 L65 70 M57 20 L43 80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 04</text></svg>"
   },
   {
@@ -214,6 +224,7 @@ const jobs = [
     "skill": "트렌드 분석, 기획력",
     "related": "디지털 마케터, 브랜드 매니저, 광고 기획자",
     "id": 5,
+    "imageUrl": "images/career/career_05.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 60 L65 25 V75 Z M25 60 L35 85\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 05</text></svg>"
   },
   {
@@ -227,6 +238,7 @@ const jobs = [
     "skill": "소통, 갈등 조정",
     "related": "게임 운영 매니저, 콘텐츠 모더레이터, CX 매니저",
     "id": 6,
+    "imageUrl": "images/career/career_06.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 25 H85 V70 H45 L25 88 V70 H15 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 06</text></svg>"
   },
   {
@@ -240,6 +252,7 @@ const jobs = [
     "skill": "데이터 분석, 경제 지식",
     "related": "게임 경제 기획자, 디지털 자산 분석가, 핀테크 기획자",
     "id": 7,
+    "imageUrl": "images/career/career_07.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 80 V55 H32 V80 M40 80 V35 H57 V80 M65 80 V15 H82 V80\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 07</text></svg>"
   },
   {
@@ -253,6 +266,7 @@ const jobs = [
     "skill": "관찰력, 디자인, 사용자 중심 사고",
     "related": "UX 디자이너, 인터랙션 디자이너, 접근성 전문가",
     "id": 8,
+    "imageUrl": "images/career/career_08.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 18 H88 V82 H12 Z M12 35 H88 M30 48 H70 V68 H30 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 08</text></svg>"
   },
   {
@@ -266,6 +280,7 @@ const jobs = [
     "skill": "스토리텔링, 영상 제작",
     "related": "VR 콘텐츠 제작자, 버추얼 유튜버, 공연 기획자",
     "id": 9,
+    "imageUrl": "images/career/career_09.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 25 H88 V80 H12 Z M42 38 L65 53 L42 68 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 09</text></svg>"
   },
   {
@@ -279,6 +294,7 @@ const jobs = [
     "skill": "창의력, AI 리터러시",
     "related": "AI 영상 제작자, AI 음악 크리에이터, 콘텐츠 디렉터",
     "id": 10,
+    "imageUrl": "images/career/career_10.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 12 L60 40 L88 50 L60 60 L50 88 L40 60 L12 50 L40 40\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 10</text></svg>"
   },
   {
@@ -292,6 +308,7 @@ const jobs = [
     "skill": "데이터 분석, 모델링",
     "related": "GIS 전문가, BIM 전문가, 시뮬레이션 엔지니어",
     "id": 11,
+    "imageUrl": "images/career/career_11.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 10 L85 30 V70 L50 90 L15 70 V30 Z M15 30 L50 50 L85 30 M50 50 V90\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 11</text></svg>"
   },
   {
@@ -305,6 +322,7 @@ const jobs = [
     "skill": "교육 기획, XR 활용",
     "related": "에듀테크 개발자, 교수설계 전문가, 디지털 교육 강사",
     "id": 12,
+    "imageUrl": "images/career/career_12.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 25 Q30 15 50 30 Q70 15 90 25 V80 Q70 70 50 85 Q30 70 10 80 Z M50 30 V85\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 12</text></svg>"
   },
   {
@@ -318,6 +336,7 @@ const jobs = [
     "skill": "동작 이해, 데이터 처리",
     "related": "리깅 아티스트, 3D 애니메이터, 영상 인식 개발자",
     "id": 13,
+    "imageUrl": "images/career/career_13.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 12 A10 10 0 1 1 49 12 M50 32 V60 M20 45 L50 40 L80 45 M30 88 L50 60 L70 88\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 13</text></svg>"
   },
   {
@@ -331,6 +350,7 @@ const jobs = [
     "skill": "보안 지식, 분석력",
     "related": "정보보안 전문가, 디지털 포렌식 전문가, 개인정보보호 전문가",
     "id": 14,
+    "imageUrl": "images/career/career_14.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 10 L85 25 V55 Q80 78 50 90 Q20 78 15 55 V25 Z M34 50 L45 62 L68 38\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 14</text></svg>"
   },
   {
@@ -344,6 +364,7 @@ const jobs = [
     "skill": "캐릭터 디자인, AI 활용",
     "related": "디지털 휴먼 디자이너, 페이셜 애니메이터, 캐릭터 IP 기획자",
     "id": 15,
+    "imageUrl": "images/career/career_15.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M25 20 H75 V65 L50 85 L25 65 Z M35 42 H42 M58 42 H65 M40 62 H60\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 15</text></svg>"
   },
   {
@@ -357,6 +378,7 @@ const jobs = [
     "skill": "컴퓨터 비전, 센서, 코딩",
     "related": "MR 개발자, 컴퓨터 비전 엔지니어, XR 하드웨어 엔지니어",
     "id": 16,
+    "imageUrl": "images/career/career_16.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 30 L50 12 L85 30 V70 L50 88 L15 70 Z M50 12 V88 M15 30 L85 70 M85 30 L15 70\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 16</text></svg>"
   },
   {
@@ -370,6 +392,7 @@ const jobs = [
     "skill": "예술 감각, 공간 연출",
     "related": "미디어아트 작가, 프로젝션 매핑 아티스트, 공연 영상 디자이너",
     "id": 17,
+    "imageUrl": "images/career/career_17.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 70 Q30 10 50 50 T90 30 M10 50 Q30 90 50 50 T90 70\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 17</text></svg>"
   },
   {
@@ -383,6 +406,7 @@ const jobs = [
     "skill": "안전 설계, 의료기술 이해",
     "related": "의공학 엔지니어, 재활공학 전문가, 의료 시뮬레이션 개발자",
     "id": 18,
+    "imageUrl": "images/career/career_18.webp",
     "art": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g\"><stop stop-color=\"#203b65\"/><stop offset=\"1\" stop-color=\"#432d65\"/></linearGradient></defs><rect width=\"320\" height=\"160\" rx=\"16\" fill=\"url(#g)\"/><circle cx=\"160\" cy=\"80\" r=\"65\" fill=\"none\" stroke=\"#76f5dc\" opacity=\".22\"/><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"#101d36\"/><g transform=\"translate(110 30)\" fill=\"none\" stroke=\"#83f6df\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 12 H60 V40 H88 V60 H60 V88 H40 V60 H12 V40 H40 Z\"/></g><text x=\"18\" y=\"27\" fill=\"#b7c5e4\" font-size=\"12\">CAREER / 18</text></svg>"
   }
 ];
@@ -390,11 +414,11 @@ const jobs = [
 function card(job) {
     return `
         <article class="job-card">
-            ${job.art}
+            <div class="career-art" data-job-id="${job.id}">${job.imageUrl ? `<img src="${job.imageUrl}" alt="${job.name} 관련 이미지">` : job.art}</div>
             <p class="eyebrow">${job.type} · ${job.en}</p>
             <h3>${job.name}</h3>
             <p>${job.desc}</p>
-            <a href="p024_metaverse_career.html#job-${job.id}">직업 상세 정보 →</a>
+            <a href="p024_metaverse_career.html?job=${job.id}">직업 상세 정보 →</a>
         </article>`;
 }
 
@@ -1000,6 +1024,17 @@ function result() {
             <a class="button" href="p024_metaverse_career.html">전체 직업 탐색</a>
             <button class="secondary" id="restart">다시 검사</button>
         </div>`;
+    // 이미지 파일이 없거나 로딩에 실패하면 기존 SVG를 표시합니다.
+    quiz.querySelectorAll('.career-art img').forEach(img => {
+        const fallback = () => {
+            const container = img.parentElement;
+            if (!container) return;
+            const job = jobs.find(item => item.id === Number(container.dataset.jobId));
+            if (job) container.innerHTML = job.art;
+        };
+        img.addEventListener('error', fallback, { once: true });
+        if (img.complete && img.naturalWidth === 0) fallback();
+    });
     quiz.querySelector('#restart').onclick = () => {
         questions = drawQuestions(questions);
         answers.fill(null);
