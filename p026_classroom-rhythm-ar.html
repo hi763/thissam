@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교실에 뜬 리듬</title>
+<style>
+:root{color-scheme:dark;--mint:#b6ff83;--ink:#111914;--panel:#1b2720;--line:#394b3e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#293d2e,#111914 55%);color:#f4f9ef;font-family:system-ui,sans-serif;min-height:100dvh}
+main{max-width:1020px;margin:auto;padding:clamp(14px,4vw,40px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(26px,5vw,45px);letter-spacing:-.07em;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+button.primary,button[aria-pressed=true]{color:#142316;background:var(--mint);border-color:var(--mint);font-weight:800}
+button:disabled{opacity:.45;cursor:default}
+.songs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.song{text-align:left;min-width:0}
+.song span,.song small{display:block;margin-top:4px}
+.song small{opacity:.78}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls label{display:flex;align-items:center;gap:6px;margin-left:auto}
+input{width:80px;accent-color:var(--mint)}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;height:clamp(180px,43dvh,410px);background:radial-gradient(ellipse at 50% 90%,#2f4938,#121b19 68%)}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage video{object-fit:cover}
+.hud{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.hud span{background:#101a15e8;padding:5px 9px;border-radius:8px;font-variant-numeric:tabular-nums}
+.result{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);margin:0;width:min(90%,370px);text-align:center;background:#142019f5;border:1px solid var(--line);padding:16px;border-radius:14px}
+.progress{height:4px;position:absolute;bottom:0;left:0;right:0;background:#45584b}
+.progress span{display:block;width:0;background:var(--mint);height:100%}
+.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;touch-action:none}
+.pad{min-height:48px;touch-action:none;font-weight:750;border-bottom:3px solid var(--accent)}
+.pad.active{background:var(--accent);color:#111914}
+#status{min-height:1.5em;color:#c9d8cd;margin:9px 0;font-size:.88rem}
+dialog{max-width:min(92vw,470px);border:1px solid var(--line);border-radius:16px;background:var(--panel);color:inherit}
+dialog::backdrop{background:#000b}
+#card{display:block;width:168px;height:168px;image-rendering:pixelated;margin:12px auto;background:white}
+@media(max-width:550px){.songs{grid-template-columns:repeat(2,1fr)}.song{padding:6px 9px}.song span,.song small{display:inline;margin-left:6px}.song small{white-space:nowrap}.controls label{margin-left:0}}
+@media print{body{background:white;color:black}main{display:none}dialog[open]{position:static;max-width:none;border:0;color:black;background:white}dialog::backdrop,dialog button,dialog p{display:none}#card{width:9cm;height:9cm}}
+.launch{display:flex;gap:8px;flex-wrap:wrap}
+#floorAR{background:linear-gradient(115deg,#c8ff9d,#8cebcf);color:#122317;border:0;font-weight:850}
+.stage{box-shadow:0 12px 44px #080d0a80}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(#b6ff830b 1px,transparent 1px),linear-gradient(90deg,#b6ff830b 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+#floorControls{display:none}
+main:fullscreen,.xr-active{max-width:none}
+html.xr body{background:transparent}
+.xr-active{position:fixed;inset:0;padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;background:transparent}
+.xr-active header,.xr-active .songs,.xr-active .controls,.xr-active .progress{display:none}
+.xr-active .stage{flex:1;min-height:0;background:transparent;overflow:visible;border:0;box-shadow:none}
+.xr-active .stage::before,.xr-active .stage canvas{visibility:hidden}
+.xr-active .pads button,.xr-active #floorControls button{background:#142019ed}
+.xr-active .pads button.active{background:var(--accent)}
+.xr-active #floorControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.xr-active #floorControls .primary{background:var(--mint)}
+.xr-active #status{margin:8px 0 0;background:#101914ed;padding:7px 10px;border-radius:10px;text-align:center}
+
+:root{--mint:#9df1ff;--ink:#100c22;--panel:#1e1733;--line:#4a3868}
+body{background:radial-gradient(ellipse at top right,#342051,#100c22 60%)}
+#floorAR{background:linear-gradient(115deg,#7cecff,#d8b7ff);color:#16112b}
+.stage{background:#100d25;border-color:#735397;box-shadow:0 0 26px #9a59fa36,0 14px 42px #08061292}
+.stage::before{display:none}
+.xr-active .pads button,.xr-active #floorControls button{background:#1a122de8}
+.hud span{background:#15112be8;border:1px solid #685195;color:#e6e7ff;font-weight:700}
+.result{background:#1c1534f5}
+.pad{background:linear-gradient(#30234e,#1b142e);border-color:#5c4584;border-bottom-color:var(--accent)}
+#status{color:#dcd1f3}
+
+[hidden]{display:none!important}
+.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mode-grid button{text-align:left;padding:24px 16px;background:linear-gradient(145deg,#322256,#1c142e);border-color:#735397}
+.mode-grid strong,.mode-grid span{display:block}
+.mode-grid strong{font-size:1.24rem;color:#b5efff}
+.mode-grid span{margin-top:8px;color:#ded3f1}
+.song-heading{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.song-heading h2{margin:0}
+#difficulty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+#difficulty button{padding:8px 3px;white-space:nowrap}
+.songs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.songs .song{padding:8px}
+.pads{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.pad{padding:6px;min-height:48px;color:var(--accent)}
+.pad.active{color:#121026}
+.xr-active #playView{display:flex;flex-direction:column;flex:1;min-height:0}
+.xr-active .song-heading,.xr-active #difficulty{display:none}
+.result{z-index:2;top:50%;display:grid;grid-template-columns:minmax(62px,.7fr) minmax(0,2fr);align-items:center;gap:12px;width:min(95%,580px);padding:14px;background:radial-gradient(ellipse at left,#6534aa,#1d1436 70%);border:1px solid #c8a0ff;box-shadow:0 0 34px #b66dff95}
+.grade{align-self:center;justify-self:center;display:grid;place-items:center;width:clamp(60px,18vw,110px);aspect-ratio:1;border-radius:50%;border:2px solid #e9caff;background:radial-gradient(circle,#56348c,#24113e);box-shadow:0 0 22px #cf7aff,inset 0 0 14px #9b55dc;color:#f9e4ff;text-shadow:0 0 18px #f298ff;font-size:clamp(36px,10vw,70px);font-weight:900;font-style:italic}
+.result h2{margin:0;font-size:clamp(13px,3.6vw,20px)}
+#finalScore{color:#a5f5ff;font-weight:900;font-size:clamp(18px,5vw,32px);font-variant-numeric:tabular-nums}
+.result-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:6px 0}
+.result-stats span{padding:4px 2px;border-radius:5px;background:#1a102ed9;font-size:clamp(10px,2.8vw,13px);white-space:nowrap}
+.result button{padding:5px 7px;font-size:.8rem}
+@media(max-width:550px){
+  .mode-grid{grid-template-columns:1fr}
+  .mode-grid button{padding:14px}
+  .songs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .songs .song span,.songs .song small{display:block;margin-left:0}
+  .stage{height:clamp(246px,42dvh,410px)}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>교실에 뜬 리듬</h1><button id="changeMode" hidden>모드 선택</button></header>
+<section id="modeMenu" aria-label="게임 모드">
+  <h2>게임 모드를 고르세요</h2>
+  <div class="mode-grid">
+    <button data-mode="screen"><strong>화면 연습</strong><span>카메라 없이 화면이나 키보드로 플레이</span></button>
+    <button data-mode="card"><strong>카드 AR</strong><span>인쇄한 카드에서 노트가 출발</span></button>
+    <button data-mode="floor"><strong>바닥 AR</strong><span>평평한 바닥에 게임 판을 배치</span></button>
+  </div>
+</section>
+<div id="playView" hidden>
+<div class="song-heading"><h2 id="modeTitle"></h2><div class="launch">
+  <button id="floorAR" hidden>바닥 AR 시작</button>
+  <button id="showCard" hidden>AR 카드 인쇄</button>
+</div></div>
+<div id="difficulty" aria-label="난이도"></div>
+<section class="songs" aria-label="난이도와 곡" id="songs"></section>
+<div class="controls">
+<button id="camera">카드 AR 켜기</button>
+<button id="start" class="primary">연습 시작</button>
+<button id="stop" disabled>중지</button>
+<label>음량 <input id="volume" type="range" min="0" max="100" value="65"></label>
+</div>
+<div class="stage" id="stage">
+<video id="video" playsinline muted hidden></video>
+<canvas id="game" aria-hidden="true"></canvas>
+<div class="hud"><span id="score">0점 · 0 콤보</span><span id="timing">대기</span></div>
+<section id="result" class="result" aria-labelledby="resultTitle" hidden>
+  <div id="grade" class="grade"></div>
+  <div class="result-detail">
+    <h2 id="resultTitle"></h2>
+    <div id="finalScore"></div>
+    <div id="resultStats" class="result-stats"></div>
+    <button id="retry" class="primary">다시 하기</button>
+    <button id="pickSong">곡 고르기</button>
+  </div>
+</section>
+<div class="progress"><span id="progress"></span></div>
+</div>
+<div class="pads" aria-label="노트 터치 버튼">
+  <button class="pad" style="--accent:#64ecff" aria-label="1번 레인, A 키">A</button>
+  <button class="pad" style="--accent:#77aaff" aria-label="2번 레인, S 키">S</button>
+  <button class="pad" style="--accent:#b69aff" aria-label="3번 레인, D 키">D</button>
+  <button class="pad" style="--accent:#f88bff" aria-label="4번 레인, F 키">F</button>
+  <button class="pad" style="--accent:#ffad91" aria-label="5번 레인, G 키">G</button>
+</div>
+<div id="floorControls">
+<button id="placeFloor" class="primary" disabled>여기에 게임 판 놓기</button>
+<button id="playFloor" class="primary" hidden>곡 시작</button>
+<button id="againFloor" hidden>판 다시 놓기</button>
+<button id="exitFloor">AR 종료</button>
+</div>
+<p id="status" role="status">카메라 없이 연습할 수 있어요. 노트가 판정선에 닿을 때 아래 버튼을 누르세요.</p>
+</div>
+</main>
+<dialog id="cardDialog">
+<h2>리듬 AR 카드</h2>
+<canvas id="card" width="180" height="180" aria-label="흑백 AR 추적 마커"></canvas>
+<p>흰 여백까지 인쇄하고 책상 위에 놓으세요. 후면 카메라에 검정 테두리 전체가 보이면 카드 위에서 노트가 출발합니다.</p>
+<button id="printCard" class="primary">인쇄</button> <button id="closeCard">닫기</button>
+</dialog>
+<script>
+const tracks = [
+  {
+    label: '쉬움', title: '민트 산책', bpm: 84, bars: 10, window: .24,
+    chords: [60, 65, 57, 67], minor: [false, false, true, false],
+    melody: [[72, 76, 79, 76], [72, 77, 81, 77], [72, 76, 81, 76], [74, 79, 83, 79]],
+    rhythm: [[0, 2], [0, 2], [0, 1, 3], [0, 2]], lead: 'sine'
+  },
+  {
+    label: '보통', title: '옥상 그루브', bpm: 106, bars: 14, window: .19,
+    chords: [57, 65, 60, 67], minor: [true, false, false, false],
+    melody: [[76, 72, 69, 74], [77, 76, 72, 69], [79, 76, 74, 72], [74, 83, 81, 79]],
+    rhythm: [[0, 1, 2.5, 3], [0, 1.5, 2, 3], [0, 1, 2, 3.5], [0, 1.5, 2.5, 3]], lead: 'triangle'
+  },
+  {
+    label: '어려움', title: '네온 질주', bpm: 128, bars: 16, window: .15,
+    chords: [52, 60, 55, 62], minor: [true, false, false, false],
+    melody: [[76, 79, 83, 86], [84, 83, 79, 76], [74, 79, 83, 79], [81, 78, 76, 74]],
+    rhythm: [[0, .5, 1.5, 2, 3, 3.5], [0, 1, 1.5, 2.5, 3, 3.5], [0, .5, 1, 2, 2.5, 3.5], [0, 1, 2, 2.5, 3, 3.5]], lead: 'synth'
+  },
+  {
+    label: '매우 어려움', title: '별빛 초고속', bpm: 152, bars: 20, window: .115,
+    chords: [54, 62, 57, 64], minor: [true, false, false, false],
+    melody: [[78, 81, 85, 88], [86, 81, 78, 81], [76, 81, 85, 88], [83, 80, 78, 76]],
+    rhythm: [[0, .5, 1, 1.25, 1.5, 2, 2.5, 3, 3.5], [0, .5, 1, 1.5, 2, 2.25, 2.5, 3, 3.5], [0, .25, .5, 1, 1.5, 2, 2.5, 3, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.25, 3.5]], lead: 'synth'
+  }
+];
+
+// Each difficulty has five original melodies on that difficulty's timing grid.
+const arrangements = [
+  [
+    ['구름 편지', 78, [60, 57, 65, 67], [1], [[72,74,76,79],[81,79,76,72],[77,76,72,69],[71,74,79,74]]],
+    ['유리별', 82, [62, 59, 55, 57], [1], [[74,78,81,86],[83,81,78,74],[79,81,83,86],[76,73,69,73]]],
+    ['복숭아 소다', 88, [65, 62, 58, 60], [1], [[77,81,84,81],[74,77,81,77],[82,77,74,70],[76,79,84,79]]],
+    ['반딧불 계단', 92, [64, 60, 55, 62], [0], [[76,79,83,88],[84,79,76,72],[74,79,83,79],[78,81,86,81]]]
+  ],
+  [
+    ['달빛 스케이트', 98, [62, 58, 65, 60], [0], [[81,77,74,76],[77,74,70,74],[81,84,86,84],[79,76,72,76]]],
+    ['보라색 열차', 103, [61, 57, 52, 59], [0], [[80,76,73,76],[81,76,73,69],[76,80,83,80],[78,75,71,75]]],
+    ['파도 마디', 110, [55, 52, 60, 62], [1], [[79,83,86,83],[76,79,83,79],[84,81,79,76],[74,78,81,86]]],
+    ['도시의 새벽', 115, [53, 56, 63, 58], [0, 3], [[77,80,84,87],[84,87,92,87],[82,79,75,79],[77,73,70,73]]]
+  ],
+  [
+    ['레이저 스텝', 120, [57, 60, 67, 65], [0], [[81,88,84,81],[79,84,88,91],[86,83,79,83],[81,77,84,86]]],
+    ['회전하는 전파', 124, [59, 55, 62, 57], [0], [[83,78,86,90],[79,86,83,79],[81,86,90,93],[88,85,81,85]]],
+    ['플라스마 항로', 133, [54, 57, 52, 62], [0], [[78,85,88,81],[81,84,88,92],[83,80,76,80],[86,81,78,81]]],
+    ['달 궤도 점프', 139, [64, 62, 60, 59], [0], [[88,83,91,95],[90,86,81,78],[84,91,88,79],[87,83,78,87]]]
+  ],
+  [
+    ['유성 폭주', 144, [52, 55, 62, 60], [0], [[76,83,91,88],[79,86,95,91],[78,81,86,90],[84,88,91,96]]],
+    ['중력 해방', 149, [58, 54, 61, 56], [0], [[82,89,93,85],[90,85,81,78],[85,92,89,97],[92,87,84,80]]],
+    ['자정의 초신성', 158, [60, 56, 63, 58], [0], [[84,91,96,87],[92,87,96,99],[87,94,91,99],[89,86,82,94]]],
+    ['빛의 경계선', 165, [61, 57, 52, 56], [0], [[85,92,97,88],[93,88,85,96],[88,92,95,100],[92,87,84,96]]]
+  ]
+];
+const songGroups = tracks.map((base, level) => [
+  base,
+  ...arrangements[level].map(([title, bpm, chords, minorChords, melody], index) => ({
+    ...base, title, bpm, chords, minor: chords.map((_, chord) => minorChords.includes(chord)),
+    melody, rhythm: base.rhythm.map((_, bar) => base.rhythm[(bar + index + 1) % 4]),
+    lead: ['triangle', 'sine', 'synth', 'triangle'][index]
+  }))
+]);
+
+const byId = id => document.getElementById(id);
+const video = byId('video');
+const game = byId('game');
+const paint = game.getContext('2d');
+const stage = byId('stage');
+const status = byId('status');
+const pads = [...document.querySelectorAll('.pad')];
+const colors = ['#64ecff', '#77aaff', '#b69aff', '#f88bff', '#ffad91'];
+const laneEffects = colors.map(() => null);
+const flashUntil = colors.map(() => 0);
+let lastJudgment;
+let selected = 0;
+let difficulty = 0;
+let mode = 'screen';
+let stream, audio, master, session, noise;
+let anchor, lastSeen = -Infinity, nextScan = 0;
+let busy = false;
+
+const modeTitles = { screen: '화면 연습', card: '카드 AR', floor: '바닥 AR' };
+const songButtons = [];
+const difficultyButtons = tracks.map((track, index) => {
+  const button = document.createElement('button');
+  button.textContent = track.label;
+  button.addEventListener('click', () => chooseDifficulty(index));
+  byId('difficulty').append(button);
+  return button;
+});
+
+function chooseDifficulty(index) {
+  difficulty = index;
+  selected = 0;
+  songButtons.length = 0;
+  byId('songs').replaceChildren();
+  songGroups[index].forEach((track, songIndex) => {
+    const button = document.createElement('button');
+    button.className = 'song';
+    button.innerHTML = '<strong>' + track.title + '</strong><small>' + track.bpm + ' BPM</small>';
+    button.addEventListener('click', () => {
+      selected = songIndex;
+      resetRound();
+      updateButtons();
+    });
+    byId('songs').append(button);
+    songButtons.push(button);
+  });
+  resetRound();
+  updateButtons();
+}
+
+function resetRound() {
+  byId('result').hidden = true;
+  byId('timing').textContent = '대기';
+  byId('progress').style.width = '0%';
+  byId('score').textContent = '0점 · 0 콤보';
+  lastJudgment = undefined;
+  laneEffects.fill(null);
+  flashUntil.fill(0);
+}
+
+document.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    mode = button.dataset.mode;
+    byId('modeMenu').hidden = true;
+    byId('changeMode').hidden = false;
+    byId('playView').hidden = false;
+    byId('modeTitle').textContent = modeTitles[mode];
+    byId('floorAR').hidden = mode !== 'floor';
+    byId('showCard').hidden = mode !== 'card';
+    byId('camera').hidden = mode !== 'card';
+    byId('start').hidden = mode === 'floor';
+    status.textContent = mode === 'floor' ? '곡을 고른 뒤 바닥 AR을 시작하세요.'
+      : mode === 'card' ? 'AR 카드를 인쇄하고 카메라를 켜세요.'
+      : '곡을 고르고 연습을 시작하세요. A · S · D · F · G 키로도 연주할 수 있어요.';
+    chooseDifficulty(difficulty);
+  });
+});
+byId('changeMode').addEventListener('click', () => {
+  if (busy || openingFloor || floor) return;
+  stop(false);
+  clearCamera();
+  byId('modeMenu').hidden = false;
+  byId('changeMode').hidden = true;
+  byId('playView').hidden = true;
+  resetRound();
+});
+byId('retry').addEventListener('click', start);
+byId('pickSong').addEventListener('click', async () => {
+  if (floor) await floor.xr.end().catch(() => {});
+  if (floor) return;
+  resetRound();
+  songButtons[selected]?.focus();
+});
+byId('result').addEventListener('keydown', event => {
+  if (event.key === 'Escape') resetRound();
+});
+
+function updateButtons() {
+  difficultyButtons.forEach((button, index) => {
+    button.setAttribute('aria-pressed', index === difficulty);
+    button.disabled = Boolean(session) || busy || openingFloor;
+  });
+  songButtons.forEach((button, index) => {
+    button.setAttribute('aria-pressed', index === selected);
+    button.disabled = Boolean(session) || busy || openingFloor;
+  });
+  byId('start').disabled = Boolean(session) || busy || openingFloor || (mode === 'card' && !stream);
+  byId('changeMode').disabled = busy || openingFloor;
+  byId('start').textContent = stream ? 'AR 시작' : '연습 시작';
+  byId('stop').disabled = !session;
+  byId('floorAR').disabled = Boolean(session) || busy || openingFloor;
+  updateFloorControls();
+  byId('stop').hidden = mode === 'floor';
+  byId('camera').disabled = Boolean(session) || busy || openingFloor;
+  byId('camera').textContent = stream ? '카드 AR 끄기' : '카드 AR 켜기';
+}
+
+const marker = [
+  [1, 1, 1, 1, 1, 1, 1],
+  [1, 0, 1, 0, 0, 0, 1],
+  [1, 0, 1, 1, 0, 1, 1],
+  [1, 0, 0, 1, 0, 0, 1],
+  [1, 1, 0, 0, 1, 0, 1],
+  [1, 0, 0, 1, 1, 0, 1],
+  [1, 1, 1, 1, 1, 1, 1]
+];
+const card = byId('card').getContext('2d');
+card.fillStyle = '#fff';
+card.fillRect(0, 0, 180, 180);
+card.fillStyle = '#000';
+marker.forEach((row, y) => row.forEach((dark, x) => {
+  if (dark) card.fillRect(20 + x * 20, 20 + y * 20, 20, 20);
+}));
+byId('showCard').addEventListener('click', () => byId('cardDialog').showModal());
+byId('closeCard').addEventListener('click', () => byId('cardDialog').close());
+byId('printCard').addEventListener('click', () => window.print());
+
+function clearCamera() {
+  stream?.getTracks().forEach(track => track.stop());
+  stream = undefined;
+  video.srcObject = null;
+  video.hidden = true;
+  anchor = undefined;
+  lastSeen = -Infinity;
+}
+byId('camera').addEventListener('click', async () => {
+  if (stream) {
+    clearCamera();
+    status.textContent = '연습 모드에서 카메라 없이 플레이할 수 있어요.';
+    updateButtons();
+    return;
+  }
+  busy = true;
+  updateButtons();
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('secure context');
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    });
+    video.srcObject = stream;
+    await video.play();
+    video.hidden = false;
+    status.textContent = '인쇄한 AR 카드를 카메라에 보여 주세요.';
+    stream.getVideoTracks()[0].addEventListener('ended', () => {
+      stop(false);
+      clearCamera();
+      updateButtons();
+      status.textContent = '카메라 연결이 끊겼어요. 카메라를 다시 켜거나 연습을 시작하세요.';
+    });
+  } catch (error) {
+    clearCamera();
+    status.textContent = error.message === 'secure context'
+      ? '카메라를 쓰려면 HTTPS 주소 또는 PC의 localhost에서 열어 주세요.'
+      : '카메라를 열 수 없어요. 브라우저 권한과 카메라 연결을 확인해 주세요.';
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+});
+
+const scan = document.createElement('canvas');
+const scanPaint = scan.getContext('2d', { willReadFrequently: true });
+const scanWidth = 224;
+scan.width = scanWidth;
+
+// Find a dark connected border, then match the asymmetric interior in all four rotations.
+function findMarker(pixels, width, height) {
+  const size = width * height;
+  const gray = new Uint8Array(size);
+  const mask = new Uint8Array(size);
+  let sum = 0;
+  for (let i = 0; i < size; i++) {
+    gray[i] = (pixels[i * 4] * 3 + pixels[i * 4 + 1] * 6 + pixels[i * 4 + 2]) / 10;
+    sum += gray[i];
+  }
+  const cutoff = Math.min(115, Math.max(42, sum / size * .65));
+  for (let i = 0; i < size; i++) mask[i] = Number(gray[i] < cutoff);
+  const queue = new Int32Array(size);
+  let best;
+  for (let i = 0; i < size; i++) {
+    if (!mask[i]) continue;
+    const corners = [i, i, i, i];
+    const bounds = [Infinity, -Infinity, -Infinity, Infinity];
+    let tail = 1;
+    queue[0] = i;
+    mask[i] = 0;
+    for (let head = 0; head < tail; head++) {
+      const index = queue[head];
+      const x = index % width;
+      const y = Math.floor(index / width);
+      const a = x + y;
+      const b = x - y;
+      if (a < bounds[0]) { bounds[0] = a; corners[0] = index; }
+      if (b > bounds[1]) { bounds[1] = b; corners[1] = index; }
+      if (a > bounds[2]) { bounds[2] = a; corners[2] = index; }
+      if (b < bounds[3]) { bounds[3] = b; corners[3] = index; }
+      if (x > 0) add(index - 1);
+      if (x + 1 < width) add(index + 1);
+      if (y > 0) add(index - width);
+      if (y + 1 < height) add(index + width);
+    }
+    function add(index) {
+      if (!mask[index]) return;
+      mask[index] = 0;
+      queue[tail++] = index;
+    }
+    if (tail < 150 || tail > size * .66 || new Set(corners).size !== 4) continue;
+    const points = corners.map(index => ({ x: index % width, y: Math.floor(index / width) }));
+    const edges = points.map((p, j) => Math.hypot(p.x - points[(j + 1) % 4].x, p.y - points[(j + 1) % 4].y));
+    if (Math.min(...edges) < 25 || Math.max(...edges) > Math.min(...edges) * 2.3) continue;
+    const sample = [];
+    for (let row = 0; row < 7; row++) {
+      const values = [];
+      for (let col = 0; col < 7; col++) {
+        const point = quadPoint(points, (col + .5) / 7, (row + .5) / 7);
+        values.push(Number(gray[Math.round(point.y) * width + Math.round(point.x)] < cutoff));
+      }
+      sample.push(values);
+    }
+    for (let rotation = 0; rotation < 4; rotation++) {
+      let errors = 0;
+      for (let y = 0; y < 7; y++) {
+        for (let x = 0; x < 7; x++) errors += Number(sample[y][x] !== marker[y][x]);
+      }
+      if (errors <= 3 && (!best || errors < best.errors)) {
+        best = { errors, point: quadPoint(points, .5, .5) };
+      }
+      sample.splice(0, 7, ...sample.map((row, y) => row.map((_, x) => sample[6 - x][y])));
+    }
+  }
+  return best?.point;
+}
+
+function quadPoint([a, b, c, d], u, v) {
+  return {
+    x: (a.x * (1-u) + b.x * u) * (1-v) + (d.x * (1-u) + c.x * u) * v,
+    y: (a.y * (1-u) + b.y * u) * (1-v) + (d.y * (1-u) + c.y * u) * v
+  };
+}
+
+function scanCard(now, width, height) {
+  if (video.readyState < 2 || now < nextScan) return;
+  nextScan = now + 75;
+  const scanHeight = Math.round(scanWidth * video.videoHeight / video.videoWidth);
+  if (scan.height !== scanHeight) scan.height = scanHeight;
+  scanPaint.drawImage(video, 0, 0, scanWidth, scanHeight);
+  const pixels = scanPaint.getImageData(0, 0, scanWidth, scanHeight).data;
+  const point = findMarker(pixels, scanWidth, scanHeight);
+  if (!point) return;
+  const scale = Math.max(width / video.videoWidth, height / video.videoHeight);
+  const fullW = video.videoWidth * scale;
+  const fullH = video.videoHeight * scale;
+  const x = (width - fullW) / 2 + point.x / scanWidth * fullW;
+  const y = (height - fullH) / 2 + point.y / scanHeight * fullH;
+  if (x < 0 || x > width || y < 0 || y > height) return;
+  const follow = now - lastSeen < 350 ? .5 : 1;
+  anchor = anchor ? { x: anchor.x + (x-anchor.x)*follow, y: anchor.y + (y-anchor.y)*follow } : { x, y };
+  lastSeen = now;
+}
+
+function prepareAudio() {
+  if (audio) return;
+  audio = new AudioContext();
+  master = audio.createGain();
+  master.gain.value = Number(byId('volume').value) / 100;
+  const limiter = audio.createDynamicsCompressor();
+  master.connect(limiter).connect(audio.destination);
+  noise = audio.createBuffer(1, Math.ceil(audio.sampleRate * .16), audio.sampleRate);
+  const samples = noise.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+}
+byId('volume').addEventListener('input', event => {
+  if (audio) master.gain.setTargetAtTime(Number(event.target.value) / 100, audio.currentTime, .03);
+});
+
+function envelope(source, bus, time, duration, level) {
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(.0001, time);
+  gain.gain.exponentialRampToValueAtTime(level, time + .008);
+  gain.gain.exponentialRampToValueAtTime(.0001, time + duration);
+  source.connect(gain).connect(bus);
+  source.start(time);
+  source.stop(time + duration + .01);
+}
+
+function tone(bus, time, midi, duration, level, voice) {
+  const frequency = 440 * 2 ** ((midi - 69) / 12);
+  const osc = audio.createOscillator();
+  osc.type = voice === 'synth' ? 'triangle' : voice;
+  osc.frequency.value = frequency;
+  envelope(osc, bus, time, duration, level);
+  if (voice === 'synth') {
+    const harmonic = audio.createOscillator();
+    harmonic.frequency.value = frequency * 2.003;
+    envelope(harmonic, bus, time, duration * .7, level * .25);
+  }
+}
+
+function drum(bus, time, kind) {
+  if (kind === 'kick') {
+    const osc = audio.createOscillator();
+    osc.frequency.setValueAtTime(125, time);
+    osc.frequency.exponentialRampToValueAtTime(39, time + .12);
+    envelope(osc, bus, time, .21, .38);
+    return;
+  }
+  const source = audio.createBufferSource();
+  source.buffer = noise;
+  const filter = audio.createBiquadFilter();
+  filter.type = 'highpass';
+  filter.frequency.value = kind === 'hat' ? 6000 : 1150;
+  filter.connect(bus);
+  envelope(source, filter, time, kind === 'hat' ? .055 : .14, kind === 'hat' ? .10 : .23);
+}
+
+// Melody onsets and chart notes are generated together on the same beat grid.
+function buildScore(track, difficulty) {
+  const notes = [];
+  const events = [];
+  const beat = 60 / track.bpm;
+  const add = (position, play) => events.push({ time: position * beat, play });
+
+  for (let bar = 0; bar < track.bars; bar++) {
+    const phrase = bar % 4;
+    const root = track.chords[phrase];
+    const start = bar * 4;
+    for (let step = 0; step < 4; step++) {
+      add(start + step, (bus, t) => {
+        if (step % 2 === 0 || difficulty >= 2) drum(bus, t, 'kick');
+        if (step % 2 === 1) drum(bus, t, 'snare');
+        tone(bus, t, root - 24 + (step === 3 ? 7 : 0), beat * .82, .22, 'triangle');
+      });
+      add(start + step + .5, (bus, t) => drum(bus, t, 'hat'));
+    }
+    const third = track.minor[phrase] ? 3 : 4;
+    add(start, (bus, t) => {
+      [0, third, 7].forEach((interval, i) => {
+        tone(bus, t + .016 * i, root + interval, beat * 3.5, .048, 'sine');
+      });
+    });
+    track.rhythm[phrase].forEach((offset, index) => {
+      const phraseNotes = track.melody[phrase];
+      const pitch = phraseNotes[(index + Math.floor(bar / 4)) % phraseNotes.length];
+      const lane = (index * (bar % 2 === 0 ? 2 : 3) + bar) % colors.length;
+      notes.push({ time: (start + offset) * beat, lane, state: 'waiting' });
+      add(start + offset, (bus, t) => tone(bus, t, pitch, beat * (difficulty < 2 ? .82 : .49), .24, track.lead));
+    });
+  }
+  events.sort((a, b) => a.time - b.time);
+  return { notes, events, length: track.bars * 4 * beat };
+}
+
+async function start() {
+  if (busy || session) return;
+  if (stream && performance.now() - lastSeen > 350) {
+    status.textContent = '먼저 카드의 검정 테두리 전체를 화면 안에 보여 주세요.';
+    return;
+  }
+  const generation = floorGeneration;
+  busy = true;
+  updateButtons();
+  try {
+    prepareAudio();
+    await audio.resume();
+    if (generation !== floorGeneration) return;
+    const track = songGroups[difficulty][selected];
+    const beat = 60 / track.bpm;
+    const bus = audio.createGain();
+    bus.connect(master);
+    const startTime = audio.currentTime + 3 * beat + .14;
+    for (let tick = 3; tick >= 1; tick--) {
+      tone(bus, startTime - tick * beat, 84, .09, .16, 'sine');
+    }
+    session = {
+      ...buildScore(track, difficulty), startTime, bus, track, beat, eventIndex: 0,
+      points: 0, combo: 0, best: 0, hit: 0, perfect: 0
+    };
+    lastJudgment = undefined;
+    laneEffects.fill(null);
+    flashUntil.fill(0);
+    byId('result').hidden = true;
+    byId('score').textContent = '0점 · 0 콤보';
+  } catch {
+    status.textContent = '소리를 재생할 수 없어요. 브라우저의 소리 설정을 확인한 뒤 다시 눌러 주세요.';
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+}
+
+function stop(completed) {
+  if (!session) return;
+  const current = session;
+  session = undefined;
+  current.bus.gain.setTargetAtTime(0, audio.currentTime, .02);
+  setTimeout(() => current.bus.disconnect(), 150);
+  if (completed) {
+    showResult(current);
+  }
+  byId('progress').style.width = completed ? '100%' : '0%';
+  byId('timing').textContent = completed ? '완료' : '대기';
+  updateButtons();
+}
+
+function showResult(round) {
+  const total = round.notes.length;
+  const accuracy = round.points / (total * 100);
+  const grade = accuracy >= .96 ? 'S' : accuracy >= .85 ? 'A'
+    : accuracy >= .7 ? 'B' : accuracy >= .5 ? 'C' : 'D';
+  byId('grade').textContent = grade;
+  byId('grade').setAttribute('aria-label', grade + ' 등급');
+  byId('resultTitle').textContent = round.track.title + ' · ' + round.track.label;
+  byId('finalScore').textContent = round.points.toLocaleString('ko-KR') + '점';
+  const stats = [
+    ['정확도', (accuracy * 100).toFixed(1) + '%'], ['최고 콤보', round.best],
+    ['PERFECT', round.perfect], ['GOOD', round.hit - round.perfect], ['MISS', total - round.hit]
+  ];
+  byId('resultStats').replaceChildren(...stats.map(([label, value]) => {
+    const item = document.createElement('span');
+    item.textContent = label + ' ' + value;
+    return item;
+  }));
+  byId('result').hidden = false;
+  byId('retry').focus();
+}
+
+function hit(lane) {
+  flashUntil[lane] = performance.now() + 125;
+  if (!session) return;
+  const t = audio.currentTime - session.startTime;
+  const window = session.track.window;
+  expireNotes(t);
+  let note;
+  for (const candidate of session.notes) {
+    if (candidate.time > t + window) break;
+    if (candidate.lane !== lane || candidate.state !== 'waiting') continue;
+    const delta = Math.abs(candidate.time - t);
+    if (delta <= window && (!note || delta < Math.abs(note.time - t))) note = candidate;
+  }
+  if (!note) return;
+  const perfect = Math.abs(note.time - t) <= window * .46;
+  note.state = 'hit';
+  session.hit++;
+  session.perfect += Number(perfect);
+  session.combo++;
+  session.best = Math.max(session.best, session.combo);
+  session.points += perfect ? 100 : 65;
+  byId('score').textContent = session.points.toLocaleString('ko-KR') + '점 · ' + session.combo + ' 콤보';
+  showJudgment(perfect ? 'PERFECT' : 'GOOD', lane);
+}
+
+byId('start').addEventListener('click', start);
+byId('stop').addEventListener('click', () => stop(false));
+pads.forEach((pad, lane) => {
+  pad.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    hit(lane);
+  });
+  pad.addEventListener('click', event => { if (event.detail === 0) hit(lane); });
+});
+window.addEventListener('keydown', event => {
+  if (event.repeat || byId('cardDialog').open || event.ctrlKey || event.metaKey || event.altKey) return;
+  const lane = ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG'].indexOf(event.code);
+  if (lane >= 0) hit(lane);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(false); });
+window.addEventListener('pagehide', clearCamera);
+
+function circle(x, y, radius, fill) {
+  paint.beginPath();
+  paint.arc(x, y, radius, 0, Math.PI * 2);
+  paint.fillStyle = fill;
+  paint.fill();
+}
+
+function polygon(points, fill) {
+  paint.beginPath();
+  points.forEach(([x, y], index) => index ? paint.lineTo(x, y) : paint.moveTo(x, y));
+  paint.closePath();
+  paint.fillStyle = fill;
+  paint.fill();
+}
+
+function capsule(x, y, width, height, color, active) {
+  const glow = paint.createLinearGradient(0, y - height / 2, 0, y + height / 2);
+  glow.addColorStop(0, active ? '#ffffff' : '#252345');
+  glow.addColorStop(.55, active ? color : '#100e27');
+  glow.addColorStop(1, active ? '#252345' : '#191535');
+  paint.beginPath();
+  paint.roundRect(x - width / 2, y - height / 2, width, height, height / 2);
+  paint.fillStyle = glow;
+  paint.fill();
+  paint.strokeStyle = color;
+  paint.lineWidth = active ? 2 : 1.5;
+  paint.stroke();
+}
+
+const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+const sparks = Array.from({ length: 70 }, (_, i) => ({
+  x: ((i * 157 + 43) % 997) / 997,
+  y: ((i * 283 + 91) % 991) / 991,
+  size: 1 + i % 3
+}));
+
+function drawTrack(width, height, horizon, line, laneX, now, cameraVisible) {
+  const sky = paint.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, cameraVisible ? '#13103315' : '#0b0b24');
+  sky.addColorStop(1, cameraVisible ? '#18103666' : '#241140');
+  paint.fillStyle = sky;
+  paint.fillRect(0, 0, width, height);
+
+  const light = paint.createRadialGradient(width / 2, horizon, 0, width / 2, horizon, width * .48);
+  light.addColorStop(0,'#dcb5ff');
+  light.addColorStop(.12,'#9255ff66');
+  light.addColorStop(1,'#622dd800');
+  paint.fillStyle = light;
+  paint.fillRect(0, 0, width, height);
+
+  const edge = (index, depth) => width / 2 + (index - colors.length / 2) * width * (.061 + .128 * depth);
+  for (let i = 0; i < colors.length; i++) {
+    const lane = paint.createLinearGradient(0, horizon, 0, line);
+    lane.addColorStop(0, '#211a4300');
+    lane.addColorStop(.7, colors[i] + '36');
+    lane.addColorStop(1, colors[i] + '60');
+    polygon([[edge(i,0),horizon],[edge(i+1,0),horizon],[edge(i+1,1),line],[edge(i,1),line]], lane);
+  }
+  for (let i = 0; i <= colors.length; i++) {
+    polygon([[edge(i,0)-.5,horizon],[edge(i,0)+.5,horizon],[edge(i,1)+2,line],[edge(i,1)-2,line]], i % 2 ? '#bd9cfa92' : '#7bebffa8');
+  }
+  const phase = session && !reducedMotion?.matches ? (audio.currentTime / session.beat) % 1 : 0;
+  for (let i = 0; i < 9; i++) {
+    const d = ((i + phase) / 9) ** 2;
+    const y = horizon + d * (line - horizon);
+    paint.fillStyle = '#beaaff30';
+    paint.fillRect(edge(0,d), y, edge(colors.length,d) - edge(0,d), 1 + d);
+  }
+  for (const star of sparks) {
+    const x = star.x * width;
+    const y = star.y * line;
+    paint.fillStyle = star.size === 3 ? '#bd9ffca0' : '#a7ebff63';
+    paint.fillRect(x, y, star.size === 3 ? 2 : 1, star.size);
+  }
+  paint.fillStyle = '#0c0b20e6';
+  paint.fillRect(0, line - 1, width, height - line + 1);
+  paint.fillStyle = '#d1bbffb0';
+  paint.fillRect(0, line, width, 1);
+  pads.forEach((pad, lane) => {
+    const active = flashUntil[lane] > now;
+    pad.classList.toggle('active', active);
+    capsule(laneX(lane), line, width * .155, 22, colors[lane], active);
+  });
+}
+
+function showJudgment(kind, lane) {
+  const effect = { kind, lane, at: performance.now() };
+  lastJudgment = effect;
+  laneEffects[lane] = effect;
+  byId('timing').textContent = kind === 'PERFECT' ? '정확!' : kind === 'GOOD' ? '좋아요!' : '놓침';
+}
+
+function drawJudgment(now, width, height, laneX, line) {
+  const duration = 570;
+  const still = reducedMotion?.matches;
+  laneEffects.forEach((effect, lane) => {
+    if (!effect) return;
+    const p = Math.max(0, (now - effect.at) / duration);
+    if (p >= 1) return;
+    const miss = effect.kind === 'MISS';
+    const color = miss ? '#ff758e' : effect.kind === 'PERFECT' ? '#ffeaa0' : '#b0faff';
+    const x = laneX(lane);
+    paint.save();
+    paint.globalAlpha = (1 - p) * .92;
+    capsule(x, line, width * .155, 24, color, !miss);
+    if (!still) {
+      const radius = Math.min(54, width * .095) * (.28 + p);
+      paint.beginPath();
+      paint.ellipse(x, line, radius, radius * .72, 0, 0, Math.PI * 2);
+      paint.lineWidth = miss ? 2 : 4;
+      paint.strokeStyle = color;
+      if (miss) paint.setLineDash([4, 5]);
+      paint.stroke();
+      if (!miss) {
+        for (let index = 0; index < 12; index++) {
+          const angle = index * Math.PI / 6;
+          circle(x + Math.cos(angle) * radius * 1.25, line + Math.sin(angle) * radius * .85,
+            index % 3 === 0 ? 2.5 : 1.5, index % 2 ? color : '#ffffff');
+        }
+      }
+    }
+    paint.restore();
+  });
+  if (!lastJudgment) return;
+  const p = Math.max(0, (now - lastJudgment.at) / duration);
+  if (p >= 1) return;
+  const { kind } = lastJudgment;
+  const color = kind === 'MISS' ? '#ff8fa3' : kind === 'PERFECT' ? '#fff0a4' : '#b4f7ff';
+  paint.save();
+  paint.globalAlpha = Math.min(1, (1 - p) * 2.5);
+  const size = Math.min(width * .117, height * .20, 67);
+  paint.font = 'italic 900 ' + size + 'px system-ui, sans-serif';
+  paint.textAlign = 'center';
+  paint.textBaseline = 'middle';
+  paint.lineJoin = 'round';
+  paint.lineWidth = 5;
+  paint.strokeStyle = '#1a103c';
+  paint.fillStyle = color;
+  paint.shadowBlur = 16;
+  paint.shadowColor = color;
+  const y = height * .32 - (still ? 0 : p * 13);
+  paint.strokeText(kind, width / 2, y);
+  paint.fillText(kind, width / 2, y);
+  if (session?.combo >= 2 && kind !== 'MISS') {
+    paint.font = '800 ' + Math.max(12, size * .32) + 'px system-ui, sans-serif';
+    paint.fillStyle = '#f3e7ff';
+    paint.fillText(session.combo + ' COMBO', width / 2, y + size * .72);
+  }
+  paint.restore();
+}
+
+function expireNotes(time) {
+  for (const note of session.notes) {
+    if (note.time >= time - session.track.window) break;
+    if (note.state !== 'waiting') continue;
+    note.state = 'miss';
+    session.combo = 0;
+    byId('score').textContent = session.points.toLocaleString('ko-KR') + '점 · 0 콤보';
+    showJudgment('MISS', note.lane);
+  }
+}
+
+function frame(now, immersive = false) {
+  if (!immersive) requestAnimationFrame(frame);
+  if ((floor && !immersive) || byId('playView').hidden) return;
+  const width = immersive ? 600 : stage.clientWidth;
+  const height = immersive ? 360 : stage.clientHeight;
+  const scale = immersive ? 1 : Math.min(devicePixelRatio || 1, 2);
+  const pixelWidth = Math.round(width * scale);
+  const pixelHeight = Math.round(height * scale);
+  if (game.width !== pixelWidth || game.height !== pixelHeight) {
+    game.width = pixelWidth;
+    game.height = pixelHeight;
+  }
+  paint.setTransform(scale, 0, 0, scale, 0, 0);
+  paint.clearRect(0, 0, width, height);
+
+  if (stream) {
+    scanCard(now, width, height);
+    const message = now - lastSeen < 350
+      ? '카드 인식 중 · 노트가 판정선에 닿을 때 아래 버튼을 누르세요.'
+      : 'AR 카드를 찾는 중이에요. 카드 전체를 카메라에 보여 주세요.';
+    if (status.textContent !== message) status.textContent = message;
+  }
+  const horizon = height * .16;
+  const line = height - 35;
+  const laneX = lane => width / 2 + (lane - 2) * width * .189;
+  const cardVisible = Boolean(stream && now - lastSeen < 350 && anchor);
+  const origin = cardVisible ? anchor : { x: width / 2, y: horizon };
+  drawTrack(width, height, horizon, line, laneX, now, Boolean(stream));
+  if (cardVisible) {
+    paint.beginPath();
+    paint.arc(origin.x, origin.y, 18, 0, Math.PI * 2);
+    paint.strokeStyle = colors[0];
+    paint.lineWidth = 2;
+    paint.stroke();
+  }
+
+  if (session) {
+    const t = audio.currentTime - session.startTime;
+    while (session.eventIndex < session.events.length && session.events[session.eventIndex].time <= t + .15) {
+      const event = session.events[session.eventIndex++];
+      if (event.time >= t - .065) event.play(session.bus, Math.max(audio.currentTime, session.startTime + event.time));
+    }
+    if (t < 0) byId('timing').textContent = String(Math.min(3, Math.ceil(-t / session.beat)));
+    else if (/^[123]$/.test(byId('timing').textContent)) byId('timing').textContent = '시작!';
+    expireNotes(t);
+    const travel = 1.25;
+    for (const note of session.notes) {
+      if (note.state !== 'waiting') continue;
+      const remaining = note.time - t;
+      if (remaining > travel) break;
+      const p = Math.min(1, 1 - remaining / travel);
+      const depth = cardVisible ? p : p * p;
+      const x = cardVisible
+        ? origin.x + (laneX(note.lane) - origin.x) * depth
+        : width / 2 + (laneX(note.lane) - width / 2) * (.32 + .68 * depth);
+      const arc = cardVisible ? Math.sin(Math.PI * p) * Math.min(55, origin.y * .4) : 0;
+      const y = origin.y + (line - origin.y) * depth - arc;
+      const noteWidth = width * (.050 + depth * .096);
+      const noteHeight = 6 + depth * 13;
+      capsule(x, y, noteWidth, noteHeight, colors[note.lane], true);
+      paint.strokeStyle = '#ffffff';
+      paint.lineWidth = 1.4;
+      paint.beginPath();
+      paint.moveTo(x - noteHeight * .25, y - noteHeight * .12);
+      paint.lineTo(x, y + noteHeight * .12);
+      paint.lineTo(x + noteHeight * .25, y - noteHeight * .12);
+      paint.stroke();
+    }
+    byId('progress').style.width = 100 * Math.max(0, Math.min(1, t / session.length)) + '%';
+    if (t > session.length + .16) stop(true);
+  }
+  drawJudgment(now, width, height, laneX, line);
+}
+// WebXR keeps the board in world coordinates after the floor is confirmed.
+let floor;
+let openingFloor = false;
+let floorGeneration = 0;
+const main = document.querySelector('main');
+const floorButton = byId('floorAR');
+const placeButton = byId('placeFloor');
+const playButton = byId('playFloor');
+const againButton = byId('againFloor');
+
+function floorMessage(message) {
+  if (status.textContent !== message) status.textContent = message;
+}
+
+function makeFloorRenderer(gl) {
+  function shader(kind, source) {
+    const result = gl.createShader(kind);
+    gl.shaderSource(result, source);
+    gl.compileShader(result);
+    if (!gl.getShaderParameter(result, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(result));
+    return result;
+  }
+
+  const program = gl.createProgram();
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, `
+    attribute vec3 position;
+    attribute vec2 texcoord;
+    uniform mat4 view;
+    uniform mat4 projection;
+    varying vec2 uv;
+    void main() {
+      gl_Position = projection * view * vec4(position, 1.0);
+      uv = texcoord;
+    }
+  `));
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    uniform sampler2D board;
+    uniform float textured;
+    uniform vec4 tint;
+    varying vec2 uv;
+    void main() {
+      gl_FragColor = mix(tint, texture2D(board, uv), textured);
+    }
+  `));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+
+  const position = gl.getAttribLocation(program, 'position');
+  const texcoord = gl.getAttribLocation(program, 'texcoord');
+  const viewUniform = gl.getUniformLocation(program, 'view');
+  const projection = gl.getUniformLocation(program, 'projection');
+  const textured = gl.getUniformLocation(program, 'textured');
+  const tint = gl.getUniformLocation(program, 'tint');
+  const buffer = gl.createBuffer();
+  const texture = gl.createTexture();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.enableVertexAttribArray(position);
+  gl.enableVertexAttribArray(texcoord);
+  gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 20, 0);
+  gl.vertexAttribPointer(texcoord, 2, gl.FLOAT, false, 20, 12);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  function quad(points, color) {
+    const uv = [[0, 1], [1, 1], [0, 0], [1, 0]];
+    const data = new Float32Array(points.flatMap((point, index) => [...point, ...uv[index]]));
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    gl.uniform1f(textured, color ? 0 : 1);
+    gl.uniform4fv(tint, color || [0, 0, 0, 0]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  return {
+    render(layer, pose, target, placed, rise) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, layer.framebuffer);
+      gl.viewport(0, 0, layer.framebufferWidth, layer.framebufferHeight);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      if (!pose || !target) return;
+      if (placed) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, game);
+      const { x, y, z, yaw } = target;
+      const p = (u, v, w) => [
+        x + u * Math.cos(yaw) + w * Math.sin(yaw),
+        y + v,
+        z - u * Math.sin(yaw) + w * Math.cos(yaw)
+      ];
+      for (const view of pose.views) {
+        const viewport = layer.getViewport(view);
+        gl.viewport(viewport.x, viewport.y, viewport.width, viewport.height);
+        gl.uniformMatrix4fv(viewUniform, false, view.transform.inverse.matrix);
+        gl.uniformMatrix4fv(projection, false, view.projectionMatrix);
+        const size = placed ? .57 : .19;
+        const depth = placed ? .32 : .19;
+        quad([p(-size,.015,-depth),p(size,.015,-depth),p(-size,.015,depth),p(size,.015,depth)], [.43,.88,1,.76]);
+        quad([p(-size+.015,.019,-depth+.02),p(size-.015,.019,-depth+.02),p(-size+.015,.019,depth-.02),p(size-.015,.019,depth-.02)], [.10,.06,.22,.92]);
+        if (placed) {
+          const halfWidth = .53;
+          const bottom = .09;
+          const top = bottom + Math.min(.85, 2 * halfWidth * game.height / game.width);
+          const lift = height => height * rise;
+          quad([p(-.55,lift(.07),0),p(.55,lift(.07),0),p(-.55,lift(top+.02),0),p(.55,lift(top+.02),0)], [.70,.50,1,.88]);
+          quad([p(-halfWidth,lift(bottom),.006),p(halfWidth,lift(bottom),.006),p(-halfWidth,lift(top),.006),p(halfWidth,lift(top),.006)]);
+        }
+      }
+    },
+    dispose() {
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+  };
+}
+
+function updateFloorControls() {
+  placeButton.hidden = Boolean(floor?.board);
+  placeButton.disabled = !floor?.target;
+  playButton.hidden = !floor?.board;
+  playButton.disabled = busy;
+  playButton.textContent = session ? '곡 중지' : '곡 시작';
+  againButton.hidden = !floor?.board;
+  againButton.disabled = Boolean(session) || busy || openingFloor;
+}
+
+function groundTarget(hit, viewer) {
+  const matrix = hit.transform.matrix;
+  const {x, y, z} = hit.transform.position;
+  // The positive Y axis of a hit pose is the surface normal.
+  if (matrix[5] < .9 || viewer.y - y < .28) return;
+  return { x, y, z, yaw: Math.atan2(viewer.x - x, viewer.z - z) };
+}
+
+function renderFloor(now, xrFrame) {
+  const current = floor;
+  if (!current || current.xr !== xrFrame.session) return;
+  current.xr.requestAnimationFrame(renderFloor);
+  const viewer = xrFrame.getViewerPose(current.local);
+  current.target = undefined;
+  if (!current.board && viewer) {
+    for (const result of xrFrame.getHitTestResults(current.hits)) {
+      const pose = result.getPose(current.local);
+      if (!pose) continue;
+      current.target = groundTarget(pose, viewer.transform.position);
+      if (current.target) break;
+    }
+  }
+  if (!current.board) {
+    floorMessage(current.target ? '표시가 뜬 곳에 게임 판을 놓으세요.' : '평평한 바닥을 비추고 휴대폰을 천천히 움직여 주세요.');
+    updateFloorControls();
+  } else if (!viewer) {
+    floorMessage('바닥을 다시 비춰 위치를 찾고 있어요.');
+    stop(false);
+  } else {
+    floorMessage('노트가 판정선에 닿는 순간 아래 버튼을 누르세요.');
+  }
+  frame(now, true);
+  const rise = current.board ? 1 - (1 - Math.min(1, Math.max(0, now - current.placedAt) / 420)) ** 3 : 0;
+  current.renderer.render(current.layer, viewer, current.board || current.target, Boolean(current.board), rise);
+}
+
+function finishFloor(xr) {
+  if (floor?.xr !== xr) return;
+  const current = floor;
+  floorGeneration++;
+  floor = undefined;
+  current.hits.cancel();
+  current.renderer.dispose();
+  stop(false);
+  document.documentElement.classList.remove('xr');
+  main.classList.remove('xr-active');
+  floorMessage('바닥 AR이 종료됐어요. 다시 시작하거나 화면 모드에서 연습할 수 있어요.');
+  updateButtons();
+}
+
+floorButton.addEventListener('click', async () => {
+  if (openingFloor || floor || busy || session) return;
+  if (!window.isSecureContext || !navigator.xr) {
+    floorMessage('바닥 AR은 WebXR을 지원하는 휴대폰에서 HTTPS 주소로 열어 주세요. 화면 연습과 카드 AR도 사용할 수 있어요.');
+    return;
+  }
+  openingFloor = true;
+  updateButtons();
+  let xr, renderer;
+  try {
+    xr = await navigator.xr.requestSession('immersive-ar', {
+      requiredFeatures: ['hit-test', 'dom-overlay'],
+      domOverlay: { root: main }
+    });
+    let ended = false;
+    xr.addEventListener('end', () => { ended = true; finishFloor(xr); }, { once: true });
+    const gl = document.createElement('canvas').getContext('webgl', { alpha: true, xrCompatible: true });
+    if (!gl) throw new Error('WebGL');
+    await gl.makeXRCompatible();
+    renderer = makeFloorRenderer(gl);
+    const layer = new XRWebGLLayer(xr, gl, { alpha: true });
+    xr.updateRenderState({ baseLayer: layer });
+    const [local, viewer] = await Promise.all([xr.requestReferenceSpace('local'), xr.requestReferenceSpace('viewer')]);
+    const hits = await xr.requestHitTestSource({ space: viewer });
+    if (ended) { hits.cancel(); throw new Error('session ended'); }
+    if (stream) clearCamera();
+    lastJudgment = undefined;
+    laneEffects.fill(null);
+    flashUntil.fill(0);
+    byId('result').hidden = true;
+    byId('score').textContent = '0점 · 0 콤보';
+    byId('timing').textContent = '대기';
+    floor = { xr, renderer, layer, local, hits };
+    document.documentElement.classList.add('xr');
+    main.classList.add('xr-active');
+    updateFloorControls();
+    xr.requestAnimationFrame(renderFloor);
+  } catch {
+    if (xr && floor?.xr !== xr) {
+      await xr.end().catch(() => {});
+      renderer?.dispose();
+    }
+    floorMessage('바닥 AR을 시작할 수 없어요. 지원 기기와 카메라 권한을 확인해 주세요. 화면 연습과 카드 AR도 사용할 수 있어요.');
+  } finally {
+    openingFloor = false;
+    updateButtons();
+  }
+});
+
+placeButton.addEventListener('click', () => {
+  if (!floor?.target || floor.board) return;
+  floor.board = { ...floor.target };
+  floor.placedAt = performance.now();
+  updateFloorControls();
+});
+playButton.addEventListener('click', () => {
+  if (!floor?.board) return;
+  if (session) stop(false);
+  else start();
+});
+main.addEventListener('beforexrselect', event => event.preventDefault());
+againButton.addEventListener('click', () => {
+  if (!floor || session || busy) return;
+  floor.board = undefined;
+  byId('result').hidden = true;
+  updateFloorControls();
+});
+byId('exitFloor').addEventListener('click', () => floor?.xr.end().catch(() => {}));
+
+updateButtons();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
