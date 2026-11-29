@@ -801,6 +801,17 @@ function drawTrack(width, height, horizon, line, laneX, now, cameraVisible) {
   });
 }
 
+// The clear canvas lets the camera view show through the five AR lanes.
+function drawOpenTrack(width, line, laneX, now) {
+  paint.fillStyle = '#e8dcffb8';
+  paint.fillRect(width * .038, line - 1, width * .924, 2);
+  pads.forEach((pad, lane) => {
+    const active = flashUntil[lane] > now;
+    pad.classList.toggle('active', active);
+    capsule(laneX(lane), line, width * .15, 22, colors[lane], active);
+  });
+}
+
 function showJudgment(kind, lane) {
   const effect = { kind, lane, at: performance.now() };
   lastJudgment = effect;
@@ -905,7 +916,11 @@ function frame(now, immersive = false) {
   const laneX = lane => width / 2 + (lane - 2) * width * .189;
   const cardVisible = Boolean(stream && now - lastSeen < 350 && anchor);
   const origin = cardVisible ? anchor : { x: width / 2, y: horizon };
-  drawTrack(width, height, horizon, line, laneX, now, Boolean(stream));
+  if (immersive) {
+    drawOpenTrack(width, line, laneX, now);
+  } else {
+    drawTrack(width, height, horizon, line, laneX, now, Boolean(stream));
+  }
   if (cardVisible) {
     paint.beginPath();
     paint.arc(origin.x, origin.y, 18, 0, Math.PI * 2);
@@ -1049,18 +1064,19 @@ function makeFloorRenderer(gl) {
         gl.viewport(viewport.x, viewport.y, viewport.width, viewport.height);
         gl.uniformMatrix4fv(viewUniform, false, view.transform.inverse.matrix);
         gl.uniformMatrix4fv(projection, false, view.projectionMatrix);
-        const size = placed ? .57 : .19;
-        const depth = placed ? .32 : .19;
-        quad([p(-size,.015,-depth),p(size,.015,-depth),p(-size,.015,depth),p(size,.015,depth)], [.43,.88,1,.76]);
-        quad([p(-size+.015,.019,-depth+.02),p(size-.015,.019,-depth+.02),p(-size+.015,.019,depth-.02),p(size-.015,.019,depth-.02)], [.10,.06,.22,.92]);
-        if (placed) {
-          const halfWidth = .53;
-          const bottom = .09;
-          const top = bottom + Math.min(.85, 2 * halfWidth * game.height / game.width);
-          const lift = height => height * rise;
-          quad([p(-.55,lift(.07),0),p(.55,lift(.07),0),p(-.55,lift(top+.02),0),p(.55,lift(top+.02),0)], [.70,.50,1,.88]);
-          quad([p(-halfWidth,lift(bottom),.006),p(halfWidth,lift(bottom),.006),p(-halfWidth,lift(top),.006),p(halfWidth,lift(top),.006)]);
+        if (!placed) {
+          // A small floor marker is shown only while choosing the position.
+          quad([p(-.13,.015,-.13),p(.13,.015,-.13),p(-.13,.015,.13),p(.13,.015,.13)], [.43,.88,1,.62]);
+          quad([p(-.11,.019,-.11),p(.11,.019,-.11),p(-.11,.019,.11),p(.11,.019,.11)], [.10,.06,.22,.78]);
+          continue;
         }
+        const halfWidth = target.halfWidth;
+        const bottom = .09 * rise;
+        const top = bottom + 2 * halfWidth * game.height / game.width * rise;
+        quad([
+          p(-halfWidth,bottom,.006), p(halfWidth,bottom,.006),
+          p(-halfWidth,top,.006), p(halfWidth,top,.006)
+        ]);
       }
     },
     dispose() {
@@ -1098,7 +1114,14 @@ function renderFloor(now, xrFrame) {
       const pose = result.getPose(current.local);
       if (!pose) continue;
       current.target = groundTarget(pose, viewer.transform.position);
-      if (current.target) break;
+      if (current.target) {
+        const eye = viewer.transform.position;
+        const distance = Math.hypot(current.target.x - eye.x, current.target.y - eye.y, current.target.z - eye.z);
+        const horizontalProjection = Math.max(1, ...viewer.views.map(view => Math.abs(view.projectionMatrix[0])));
+        // Choose a compact width at placement and keep that physical width while playing.
+        current.target.halfWidth = Math.min(.30, distance * .48 / horizontalProjection);
+        break;
+      }
     }
   }
   if (!current.board) {
@@ -1108,7 +1131,7 @@ function renderFloor(now, xrFrame) {
     floorMessage('바닥을 다시 비춰 위치를 찾고 있어요.');
     stop(false);
   } else {
-    floorMessage('노트가 판정선에 닿는 순간 아래 버튼을 누르세요.');
+    floorMessage('판정선의 다섯 칸이 보이도록 휴대폰을 비추고 박자에 맞춰 아래 버튼을 누르세요.');
   }
   frame(now, true);
   const rise = current.board ? 1 - (1 - Math.min(1, Math.max(0, now - current.placedAt) / 420)) ** 3 : 0;
