@@ -603,5 +603,25 @@
       "18개의 문제로 나에게 맞는 직업 유형 알아보기"
     ],
     "prompt":  "메타버스 시대의 새로운 직업 유형 검사 페이지를 생성해줘."
+  },
+  {
+    "no": 26,
+    "id": "tool-rhythm-ar",
+    "title": "AR 리듬 게임",
+    "category": ["수업도구"],
+    "color": "purple",
+    "emoji": "🎹",
+    "target": ["중등", "고등", "이음", "수업도구"],
+    "tagline": "AR 리듬 게임",
+    "tags": ["AR", "음악", "리듬게임", "AI음악"],
+    "url": "https://hi763.github.io/thissam/p026_classroom-rhythm-ar.html",
+
+    "description": "AR로 주변 지형에 리듬 게임을 보이게 하여 게임을 진행할 수 있습니다.",
+    "features": [
+      "모든 사용자가 사용가능",
+      "특수 아동도 사용 가능",
+      "다양한 모드로 게임 진행"
+    ],
+    "prompt":  "AR로 가능한 리듬 게임을 생성해줘"
   }
 ]
