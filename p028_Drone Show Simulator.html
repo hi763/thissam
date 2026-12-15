@@ -20,61 +20,20 @@
             -webkit-touch-callout: none;
             overflow-x: hidden;
         }
-
-        /* 밤하늘 배경 그라데이션 */
         .night-sky {
             background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
             position: relative;
         }
-
-        /* 모든 모바일/태블릿/PC 기기에서 가로폭 100%에 맞춰 밤하늘 비율을 일정하게 유지 */
-        .sky-viewport {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            min-height: 360px;
-            max-height: 76vh;
-        }
-        @media (min-width: 1024px) {
-            .sky-viewport {
-                aspect-ratio: auto;
-                min-height: 560px;
-                max-height: none;
-            }
-        }
-
-        /* 첫 화면 별빛 배경 애니메이션 */
         .hero-bg {
             background: radial-gradient(circle at 50% 20%, #1e293b 0%, #090d16 70%);
         }
-
-        /* 커스텀 스크롤바 */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1e293b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #475569;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
-        }
-
-        /* 버튼 클릭 효과 */
-        .btn-neon {
-            transition: all 0.15s ease;
-        }
-        .btn-neon:active {
-            transform: scale(0.96);
-        }
-        
-        /* 타임라인 슬라이더 커스텀 */
-        input[type=range] {
-            accent-color: #38bdf8;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        .btn-neon { transition: all 0.15s ease; }
+        .btn-neon:active { transform: scale(0.96); }
+        input[type=range] { accent-color: #38bdf8; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -84,8 +43,6 @@
          ======================================================================== -->
     <div id="start-screen" class="min-h-screen hero-bg flex flex-col justify-between p-4 md:p-8 z-40">
         <div class="max-w-5xl w-full mx-auto my-auto flex flex-col gap-6">
-            
-            <!-- 타이틀 배너 -->
             <div class="text-center space-y-3 pt-2">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold">
                     <span>🛸 초·중·고 모두의 학급 코딩 & 아트 시뮬레이터</span>
@@ -94,73 +51,45 @@
                     단계별 드론쇼 만들기
                 </h1>
                 <p class="text-sm md:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                    드론 군집 비행의 원리를 기초 배치부터 시간차 점등 시퀀스, 36대 군집 제어까지 3단계로 차근차근 배우고 나만의 밤하늘 드론쇼를 연출해 보세요!
+                    드론 군집 비행의 원리를 기초 배치부터 시간차 점등 시퀀스, 36대 군집 제어까지 3단계로 차근차근 배우고, 나만의 드론쇼를 저장하여 친구들과 공유해 보세요!
                 </p>
             </div>
 
-            <!-- 단계 선택 카드 3종 (클릭 시 해당 단계로 바로 입장) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- 1단계 카드 -->
                 <div onclick="enterGameAtStage(1)" class="group cursor-pointer bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-sky-500/60 rounded-3xl p-5 shadow-xl transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-sky-500/20 text-sky-400 border border-sky-500/30">
-                                STAGE 1 · 기초
-                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-sky-500/20 text-sky-400 border border-sky-500/30">STAGE 1 · 기초</span>
                             <span class="text-2xl">🎨</span>
                         </div>
-                        <h2 class="text-lg font-black text-white mb-1.5 group-hover:text-sky-300 transition">
-                            1단계: 드론 20대 배치
-                        </h2>
-                        <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                            5가지 예시 도안이나 <strong>직접 그린 그림</strong> 위에 드론 20대를 드래그해 배치하고, 원하는 LED 색상을 꾸며봅니다.
-                        </p>
+                        <h2 class="text-lg font-black text-white mb-1.5 group-hover:text-sky-300 transition">1단계: 드론 20대 배치</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">5가지 예시 도안이나 <strong>직접 그린 그림</strong> 위에 드론 20대를 드래그해 배치하고, 원하는 LED 색상을 꾸며봅니다.</p>
                     </div>
-                    <div class="w-full py-2.5 rounded-xl bg-sky-600/20 group-hover:bg-sky-600 text-sky-300 group-hover:text-white font-bold text-xs text-center transition">
-                        1단계부터 시작하기 ➔
-                    </div>
+                    <div class="w-full py-2.5 rounded-xl bg-sky-600/20 group-hover:bg-sky-600 text-sky-300 group-hover:text-white font-bold text-xs text-center transition">1단계부터 시작하기 ➔</div>
                 </div>
 
-                <!-- 2단계 카드 -->
                 <div onclick="enterGameAtStage(2)" class="group cursor-pointer bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-indigo-500/60 rounded-3xl p-5 shadow-xl transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-                                STAGE 2 · 심화
-                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">STAGE 2 · 심화</span>
                             <span class="text-2xl">⏱️</span>
                         </div>
-                        <h2 class="text-lg font-black text-white mb-1.5 group-hover:text-indigo-300 transition">
-                            2단계: 움직이는 드론 (시간차)
-                        </h2>
-                        <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                            드론마다 <strong>불 들어오는 시간</strong>과 <strong>꺼지는 시간</strong>을 다르게 설정해 파도처럼 살아 움직이는 빛의 시퀀스를 만듭니다.
-                        </p>
+                        <h2 class="text-lg font-black text-white mb-1.5 group-hover:text-indigo-300 transition">2단계: 움직이는 드론 (시간차)</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">드론마다 <strong>불 들어오는 시간</strong>과 <strong>꺼지는 시간</strong>을 다르게 설정해 파도처럼 살아 움직이는 빛의 시퀀스를 만듭니다.</p>
                     </div>
-                    <div class="w-full py-2.5 rounded-xl bg-indigo-600/20 group-hover:bg-indigo-600 text-indigo-300 group-hover:text-white font-bold text-xs text-center transition">
-                        2단계로 바로 이동 ➔
-                    </div>
+                    <div class="w-full py-2.5 rounded-xl bg-indigo-600/20 group-hover:bg-indigo-600 text-indigo-300 group-hover:text-white font-bold text-xs text-center transition">2단계로 바로 이동 ➔</div>
                 </div>
 
-                <!-- 3단계 카드 -->
                 <div onclick="enterGameAtStage(3)" class="group cursor-pointer bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-500/60 rounded-3xl p-5 shadow-xl transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full text-xs font-black bg-purple-500/20 text-purple-400 border border-purple-500/30">
-                                STAGE 3 · 창작
-                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-purple-500/20 text-purple-400 border border-purple-500/30">STAGE 3 · 창작</span>
                             <span class="text-2xl">🚀</span>
                         </div>
-                        <h2 class="text-lg font-black text-white mb-1.5 group-hover:text-purple-300 transition">
-                            3단계: 전체 군집 제어쇼
-                        </h2>
-                        <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                            36대의 군집 드론이 이륙장에서 목표 지점(직접 그린 도안 포함)까지 비행하는 입체 공연을 자유롭게 연출합니다.
-                        </p>
+                        <h2 class="text-lg font-black text-white mb-1.5 group-hover:text-purple-300 transition">3단계: 전체 군집 제어쇼</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">36대의 군집 드론이 이륙장에서 목표 지점(직접 그린 도안 포함)까지 비행하는 입체 공연을 자유롭게 연출합니다.</p>
                     </div>
-                    <div class="w-full py-2.5 rounded-xl bg-purple-600/20 group-hover:bg-purple-600 text-purple-300 group-hover:text-white font-bold text-xs text-center transition">
-                        3단계로 바로 이동 ➔
-                    </div>
+                    <div class="w-full py-2.5 rounded-xl bg-purple-600/20 group-hover:bg-purple-600 text-purple-300 group-hover:text-white font-bold text-xs text-center transition">3단계로 바로 이동 ➔</div>
                 </div>
             </div>
 
@@ -173,185 +102,101 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300 leading-relaxed">
                     <div class="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80">
                         <div class="font-bold text-sky-400 mb-1">1. 직관적인 드래그 & 터치 제어</div>
-                        PC 마우스와 스마트폰·태블릿 터치 모두 지원합니다. 모바일에서는 화면 상단의 넓은 밤하늘에 드론을 끌어다 놓고 색상과 시간을 바꿀 수 있습니다.
+                        PC 마우스와 스마트폰·태블릿 터치 모두 지원합니다. 보관함의 드론을 밤하늘로 끌어다 놓고 색상과 시간을 바꿀 수 있습니다.
                     </div>
                     <div class="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80">
                         <div class="font-bold text-amber-400 mb-1">2. 다중 도안 갤러리 & 단계 공유</div>
                         <strong>[✏️ 직접 그리기]</strong>로 여러 그림을 그려 <strong>내 도안함(최대 6개)</strong>에 저장할 수 있으며, 1·2·3단계 어디서든 불러와 공유할 수 있습니다.
                     </div>
                     <div class="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80">
-                        <div class="font-bold text-emerald-400 mb-1">3. 순차 학습 & 공연 발표</div>
-                        1단계부터 차례로 미션을 완수하며 다음 단계로 넘어가거나, 상단 탭으로 단계를 오가며 완성한 드론쇼를 감상해 보세요.
+                        <div class="font-bold text-emerald-400 mb-1">3. 공연 화면만 단독 공유 & 저장</div>
+                        <strong>[🎬 공연 화면만 공유]</strong>로 편집 창 없이 밤하늘 공연만 깔끔하게 보여주거나 <strong>[🔗 링크 공유]</strong>로 전체 설정을 공유할 수 있습니다.
                     </div>
                 </div>
             </div>
 
-            <!-- 하단 큰 시작 버튼 -->
-            <div class="text-center pb-2">
+            <div class="text-center pb-2 flex flex-wrap items-center justify-center gap-3">
                 <button onclick="enterGameAtStage(1)" class="btn-neon px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 text-white font-black text-base md:text-lg shadow-xl shadow-sky-500/25 inline-flex items-center gap-2.5">
                     <span>🛸 1단계부터 드론쇼 만들기 시작!</span>
+                </button>
+                <button onclick="triggerImportShowFile()" class="btn-neon px-5 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 inline-flex items-center gap-2">
+                    <span>📂 저장된 쇼 파일 열기</span>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ========================================================================
-         2. 메인 게임 화면 (초기에는 hidden, 첫 화면에서 진입 시 표시)
+         2. 메인 게임 화면 (편집 모드 & 공연 단독 관람 모드 겸용)
          ======================================================================== -->
     <div id="game-screen" class="hidden min-h-screen flex-col">
-        <!-- 상단 헤더 및 단계 네비게이션 -->
-        <header class="bg-slate-900/90 border-b border-slate-800 px-3 md:px-4 py-2.5 sticky top-0 z-30 backdrop-blur-md">
-            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
-                <div class="flex items-center justify-between w-full md:w-auto gap-3">
-                    <div class="flex items-center gap-2.5">
-                        <button onclick="returnToStartScreen()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition flex items-center gap-1" title="첫 화면(단계 선택 및 가이드)으로 돌아가기">
-                            <span>🏠 처음으로</span>
-                        </button>
-                        <div>
-                            <h1 class="text-sm md:text-lg font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-indigo-300">
-                                단계별 드론쇼 만들기
-                            </h1>
-                            <p class="hidden sm:block text-[11px] text-slate-400">초·중·고 모두의 학급 코딩 & 아트 시뮬레이터</p>
-                        </div>
-                    </div>
-
-                    <!-- 모바일용 우측 사운드 & 도움말 버튼 -->
-                    <div class="flex md:hidden items-center gap-1.5">
-                        <button onclick="toggleSound()" class="sound-toggle-btn p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition" title="사운드 켜기/끄기">
-                            🔊
-                        </button>
-                        <button onclick="showGuideModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-sky-400 border border-sky-500/30 transition">
-                            💡 가이드
-                        </button>
+        <!-- 일반 편집 모드용 상단 헤더 -->
+        <header id="editor-header" class="bg-slate-900/90 border-b border-slate-800 px-4 py-3 sticky top-0 z-30 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="returnToStartScreen()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                        <span>🏠 처음으로</span>
+                    </button>
+                    <div>
+                        <h1 class="text-base md:text-lg font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-indigo-300">단계별 드론쇼 만들기</h1>
+                        <p class="text-[11px] text-slate-400">초·중·고 모두의 학급 코딩 & 아트 시뮬레이터</p>
                     </div>
                 </div>
 
-                <!-- 단계 선택 탭 -->
-                <nav class="flex w-full md:w-auto justify-center gap-1.5 bg-slate-950 p-1 rounded-2xl border border-slate-800">
-                    <button onclick="switchStage(1)" id="tab-stage-1" class="stage-tab flex-1 md:flex-none px-2.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[11px] md:text-sm font-bold transition-all bg-sky-600 text-white shadow-md">
-                        1단계: 20대 배치
-                    </button>
-                    <button onclick="switchStage(2)" id="tab-stage-2" class="stage-tab flex-1 md:flex-none px-2.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[11px] md:text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800">
-                        2단계: 시간차 제어
-                    </button>
-                    <button onclick="switchStage(3)" id="tab-stage-3" class="stage-tab flex-1 md:flex-none px-2.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[11px] md:text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800">
-                        3단계: 36대 군집쇼
-                    </button>
+                <nav class="flex flex-wrap justify-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+                    <button onclick="switchStage(1)" id="tab-stage-1" class="stage-tab px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-sky-600 text-white shadow-md">1단계: 드론 20대 배치</button>
+                    <button onclick="switchStage(2)" id="tab-stage-2" class="stage-tab px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800">2단계: 움직이는 드론 (시간차)</button>
+                    <button onclick="switchStage(3)" id="tab-stage-3" class="stage-tab px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800">3단계: 전체 군집 제어쇼</button>
                 </nav>
 
-                <!-- 데스크톱용 사운드 & 도움말 버튼 -->
-                <div class="hidden md:flex items-center gap-2">
-                    <button onclick="toggleSound()" class="sound-toggle-btn p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="배경음악 및 효과음 켜기/끄기">
-                        🔊
-                    </button>
-                    <button onclick="showGuideModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-sky-400 border border-sky-500/30 transition">
-                        💡 학습 가이드
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleSound()" class="sound-toggle-btn p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="배경음악 및 효과음 켜기/끄기">🔊</button>
+                    <button onclick="showGuideModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-sky-400 border border-sky-500/30 transition">💡 학습 가이드</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 공연 단독 관람 전용 상단 헤더 (관람 모드 시 표시) -->
+        <header id="viewer-header" class="hidden bg-slate-950/90 border-b border-slate-800 px-4 py-3 sticky top-0 z-30 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                        <span>DRONE SHOW 극장 관람</span>
+                    </span>
+                    <span id="viewer-stage-info" class="hidden sm:inline text-xs font-bold text-slate-300">창작 드론쇼 공연</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleSound()" class="sound-toggle-btn p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition" title="사운드 켜기/끄기">🔊</button>
+                    <button onclick="exitWatchOnlyMode()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                        <span>✏️ 나도 직접 만들어보기</span>
                     </button>
                 </div>
             </div>
         </header>
 
-        <!-- 메인 워크스페이스 (모바일에서는 밤하늘 쇼 캔버스가 맨 위 order-1 로 크게 노출됨) -->
-        <main class="flex-1 max-w-7xl w-full mx-auto p-2.5 sm:p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5">
-            
-            <!-- 밤하늘 드론쇼 캔버스 및 실행 컨트롤 (모바일: 최상단 order-1, PC: 우측 8컬럼 order-2) -->
-            <section class="order-1 lg:order-2 lg:col-span-8 flex flex-col gap-3 md:gap-4">
-                
-                <!-- 밤하늘 시뮬레이터 화면 (모든 모바일/PC 기기의 가로폭 100%에 맞춰 잘림 없이 출력) -->
-                <div class="relative rounded-2xl md:rounded-3xl overflow-hidden border-2 border-slate-800 shadow-2xl night-sky flex-1 sky-viewport" id="canvas-container">
-                    
-                    <!-- 상단 상태 표시 오버레이 -->
-                    <div class="absolute top-3 left-3 right-3 flex justify-between items-center pointer-events-none z-10 gap-2">
-                        <div class="bg-slate-950/75 backdrop-blur-md px-3 py-1 rounded-full border border-slate-800 flex items-center gap-1.5 truncate">
-                            <span id="sim-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                            <span id="sim-status-text" class="text-[11px] md:text-xs font-bold text-slate-200 truncate">편집 모드 (드론 배치 및 설정)</span>
-                        </div>
-                        <div class="bg-slate-950/75 backdrop-blur-md px-3 py-1 rounded-full border border-slate-800 text-[11px] md:text-xs font-mono text-sky-400 font-bold shrink-0">
-                            TIME: <span id="timer-display">0.0</span>s / 10.0s
-                        </div>
-                    </div>
-
-                    <!-- 목표 지점 설정 모드 안내 배너 -->
-                    <div id="target-mode-banner" class="hidden absolute top-14 left-1/2 -translate-x-1/2 bg-indigo-600/95 text-white px-3.5 py-1.5 rounded-full text-[11px] md:text-xs font-bold shadow-lg z-20 animate-bounce text-center w-[92%] md:w-auto">
-                        🎯 밤하늘의 원하는 위치를 터치/클릭하면 선택된 드론이 그곳으로 비행합니다!
-                    </div>
-
-                    <!-- 사용자 직접 그리기 안내 배너 (다중 획 지원 + 완료/지우기 버튼) -->
-                    <div id="draw-mode-banner" class="hidden absolute top-14 left-1/2 -translate-x-1/2 bg-amber-600/95 text-white px-3 py-1.5 rounded-2xl text-[11px] md:text-xs font-bold shadow-lg z-20 flex flex-wrap items-center justify-center gap-2 w-[94%] md:w-auto">
-                        <span>✏️ 여러 번 나눠 그려도 됩니다! 다 그린 후 [완료] 클릭</span>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="clearCustomStrokes()" class="px-2.5 py-1 bg-slate-900/80 text-slate-200 rounded-full text-[11px] hover:bg-slate-800">지우기</button>
-                            <button onclick="finishCustomDraw()" class="px-3 py-1 bg-slate-950 text-amber-300 rounded-full text-[11px] font-black hover:bg-slate-800 shadow">✅ 완료</button>
-                        </div>
-                    </div>
-
-                    <!-- 메인 HTML5 캔버스 (touch-none 으로 모바일 드래그 및 그리기 완벽 지원) -->
-                    <canvas id="sky-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
-
-                    <!-- 하단 타임라인 진행 바 -->
-                    <div class="absolute bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-md px-3.5 py-2 border-t border-slate-800/80 flex items-center gap-2.5">
-                        <span class="text-[11px] font-bold text-slate-400">진행도</span>
-                        <input type="range" id="timeline-scrubber" min="0" max="10" step="0.1" value="0" oninput="scrubTimeline(this.value)" class="flex-1 h-1.5 bg-slate-800 rounded-lg cursor-pointer">
-                        <span class="text-[11px] font-mono text-slate-400">10.0s</span>
-                    </div>
-                </div>
-
-                <!-- 하단 메인 액션 버튼 바 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 md:p-4 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
-                    <div class="flex items-center gap-2 flex-1 sm:flex-none">
-                        <button id="btn-start-show" onclick="startDroneShow()" class="btn-neon flex-1 sm:flex-none px-4 md:px-6 py-2.5 md:py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black text-xs sm:text-sm md:text-base shadow-lg shadow-sky-500/25 flex items-center justify-center gap-1.5">
-                            <span>🚀 드론쇼 시작!</span>
-                        </button>
-                        <button id="btn-return-drones" onclick="stopAndReturnDrones()" class="btn-neon px-3.5 md:px-5 py-2.5 md:py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 flex items-center justify-center gap-1.5">
-                            <span>🛬 복귀 (정지)</span>
-                        </button>
-                    </div>
-
-                    <button onclick="evaluateMission()" class="btn-neon w-full sm:w-auto px-4 md:px-5 py-2.5 md:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-1.5">
-                        <span>✨ 완성도 평가하기</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- 미션 가이드 및 드론/속성 패널 (모바일: 하단 order-2, PC: 좌측 4컬럼 order-1) -->
-            <aside class="order-2 lg:order-1 lg:col-span-4 flex flex-col gap-4">
-                
-                <!-- 현재 단계 미션 카드 -->
+        <main id="main-workspace" class="flex-1 max-w-7xl w-full mx-auto p-3 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- 좌측 패널: 미션 및 드론 제어 (공연 단독 관람 모드에서는 숨김) -->
+            <aside id="editor-sidebar" class="lg:col-span-4 flex flex-col gap-4">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
                     <div class="flex items-center justify-between mb-2">
-                        <span id="stage-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">
-                            STAGE 1
-                        </span>
-                        <span id="mission-score" class="text-xs font-bold text-amber-400">
-                            목표 일치율: 0%
-                        </span>
+                        <span id="stage-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">STAGE 1</span>
+                        <span id="mission-score" class="text-xs font-bold text-amber-400">목표 일치율: 0%</span>
                     </div>
-                    <h2 id="stage-title" class="text-base md:text-lg font-bold text-white mb-1">
-                        예시 디자인 드론 아트 완성하기
-                    </h2>
-                    <p id="stage-desc" class="text-xs md:text-sm text-slate-400 leading-relaxed mb-3">
-                        5가지 예시 도안 중 하나를 고르거나 [직접 그리기]로 여러 획을 나눠 그린 뒤 [완료]를 눌러 나만의 도안을 만들어 보세요!
-                    </p>
+                    <h2 id="stage-title" class="text-base md:text-lg font-bold text-white mb-1">예시 디자인 드론 아트 완성하기</h2>
+                    <p id="stage-desc" class="text-xs md:text-sm text-slate-400 leading-relaxed mb-3">5가지 예시 도안 중 하나를 고르거나 [직접 그리기]로 여러 획을 나눠 그린 뒤 [완료]를 눌러 나만의 도안을 만들어 보세요!</p>
 
-                    <!-- 예시 모양 5종 선택 및 직접 그리기 / 내 도안함 버튼 (1, 2단계용) -->
                     <div id="design-selector-box" class="mb-3">
                         <div class="flex items-center justify-between gap-1 mb-1.5 flex-wrap">
                             <span class="text-[11px] font-bold text-slate-300">🎨 예시 도안 (5종) 및 그리기</span>
                             <div class="flex items-center gap-1">
-                                <button id="btn-load-shared-12" onclick="openCustomGalleryModal()" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold transition">
-                                    📂 내 도안함 (0)
-                                </button>
-                                <button id="btn-draw-custom" onclick="toggleCustomDrawMode()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition flex items-center gap-1">
-                                    <span>✏️ 직접 그리기</span>
-                                </button>
+                                <button id="btn-load-shared-12" onclick="openCustomGalleryModal()" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold transition">📂 내 도안함 (0)</button>
+                                <button id="btn-draw-custom" onclick="toggleCustomDrawMode()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition flex items-center gap-1"><span>✏️ 직접 그리기</span></button>
                             </div>
                         </div>
-                        <div id="preset-buttons-grid" class="grid grid-cols-5 gap-1.5">
-                            <!-- JS로 5종 도안 버튼 동적 생성 -->
-                        </div>
+                        <div id="preset-buttons-grid" class="grid grid-cols-5 gap-1.5"></div>
                     </div>
 
-                    <!-- 예시 모양 미리보기 & 힌트 토글 -->
                     <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800/80 flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <canvas id="preview-canvas" width="64" height="64" class="rounded-lg bg-slate-900 border border-slate-700"></canvas>
@@ -367,78 +212,49 @@
                     </div>
                 </div>
 
-                <!-- 단계별 컨트롤 패널 -->
                 <div id="control-panel" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1 flex flex-col justify-between">
-                    
-                    <!-- 1 & 2단계용: 드론 대기 도크 (최대 20대) -->
                     <div id="dock-section">
                         <div class="flex items-center justify-between mb-2">
                             <h3 class="text-sm font-bold text-slate-200 flex items-center gap-1.5">
                                 <span>🛸 드론 보관함</span>
                                 <span id="dock-count" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-sky-400">20대 남음</span>
                             </h3>
-                            <button onclick="resetCurrentStage()" class="text-xs text-rose-400 hover:text-rose-300 font-medium">
-                                전체 초기화
-                            </button>
+                            <button onclick="resetCurrentStage()" class="text-xs text-rose-400 hover:text-rose-300 font-medium">전체 초기화</button>
                         </div>
                         <p class="text-[11px] text-slate-400 mb-3">
-                            드론을 위쪽 밤하늘로 <strong>드래그(손가락 끌기)</strong>해서 배치하세요. 배치된 드론을 <strong>클릭/터치</strong>하면 색깔과 시간 설정 창이 열립니다.
+                            드론을 밤하늘로 <strong>드래그(손가락 끌기)</strong>해서 배치하세요. 배치된 드론을 <strong>클릭/터치</strong>하면 색깔과 시간 설정 창이 열립니다.
                         </p>
-                        
-                        <!-- 20대 드론 그리드 -->
-                        <div id="drone-dock" class="grid grid-cols-5 gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800 min-h-[150px]">
-                            <!-- JS로 드론 아이템 동적 생성 -->
-                        </div>
+                        <div id="drone-dock" class="grid grid-cols-5 gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800 min-h-[150px]"></div>
                     </div>
 
-                    <!-- 3단계 전용 안내 (전체 배치 모드 + 직접 그리기/내 도안함 지원) -->
                     <div id="stage3-info-section" class="hidden">
                         <div class="flex items-center justify-between mb-2">
                             <h3 class="text-sm font-bold text-indigo-300">🎛️ 군집 드론 개별/그룹 제어</h3>
-                            <button onclick="resetCurrentStage()" class="text-xs text-rose-400 hover:text-rose-300 font-medium">
-                                초기 배치로 복구
-                            </button>
+                            <button onclick="resetCurrentStage()" class="text-xs text-rose-400 hover:text-rose-300 font-medium">초기 배치로 복구</button>
                         </div>
                         <p class="text-xs text-slate-400 mb-2.5 leading-relaxed">
                             36대의 드론을 드래그해 옮기거나, <strong>직접 그린 그림</strong>을 목표 대형으로 세팅해 비행 연출을 만들어 보세요!
                         </p>
-
-                        <!-- 3단계 직접 그리기 및 내 도안함 불러오기 버튼 -->
                         <div class="grid grid-cols-2 gap-1.5 mb-2">
-                            <button id="btn-draw-custom-s3" onclick="toggleCustomDrawMode()" class="p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-[11px] font-bold text-amber-300 transition text-center">
-                                ✏️ 직접 그리기 (목표 대형)
-                            </button>
-                            <button id="btn-load-shared-s3" onclick="openCustomGalleryModal()" class="p-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition text-center">
-                                📂 내 도안함 (0)
-                            </button>
+                            <button id="btn-draw-custom-s3" onclick="toggleCustomDrawMode()" class="p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-[11px] font-bold text-amber-300 transition text-center">✏️ 직접 그리기 (목표 대형)</button>
+                            <button id="btn-load-shared-s3" onclick="openCustomGalleryModal()" class="p-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition text-center">📂 내 도안함 (0)</button>
                         </div>
-
                         <div class="grid grid-cols-3 gap-1.5 mb-3">
-                            <button onclick="sendAllDronesToBottom()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-amber-300 transition text-center">
-                                ⬇️ 전체 내보내기
-                            </button>
-                            <button onclick="applyPresetWave()" class="p-2 rounded-xl bg-indigo-950/70 hover:bg-indigo-900/70 border border-indigo-500/30 text-[11px] font-bold text-indigo-300 transition text-center">
-                                🌊 파도타기 세팅
-                            </button>
-                            <button onclick="applyPresetFirework()" class="p-2 rounded-xl bg-fuchsia-950/70 hover:bg-fuchsia-900/70 border border-fuchsia-500/30 text-[11px] font-bold text-fuchsia-300 transition text-center">
-                                🎆 불꽃놀이 세팅
-                            </button>
+                            <button onclick="sendAllDronesToBottom()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-amber-300 transition text-center">⬇️ 전체 내보내기</button>
+                            <button onclick="applyPresetWave()" class="p-2 rounded-xl bg-indigo-950/70 hover:bg-indigo-900/70 border border-indigo-500/30 text-[11px] font-bold text-indigo-300 transition text-center">🌊 파도타기 세팅</button>
+                            <button onclick="applyPresetFirework()" class="p-2 rounded-xl bg-fuchsia-950/70 hover:bg-fuchsia-900/70 border border-fuchsia-500/30 text-[11px] font-bold text-fuchsia-300 transition text-center">🎆 불꽃놀이 세팅</button>
                         </div>
                     </div>
 
-                    <!-- 선택된 드론 속성 편집기 -->
                     <div id="drone-inspector" class="mt-4 pt-4 border-t border-slate-800">
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
                                 <span id="selected-drone-label">드론을 선택하세요</span>
                             </span>
-                            <button id="btn-remove-drone" onclick="removeSelectedDrone()" class="hidden text-xs px-2 py-1 rounded bg-rose-500/20 text-rose-400 hover:bg-rose-500/30">
-                                복귀시키기
-                            </button>
+                            <button id="btn-remove-drone" onclick="removeSelectedDrone()" class="hidden text-xs px-2 py-1 rounded bg-rose-500/20 text-rose-400 hover:bg-rose-500/30">복귀시키기</button>
                         </div>
 
-                        <!-- 색상 선택 팔레트 -->
                         <div class="mb-3">
                             <label class="block text-[11px] text-slate-400 mb-1.5">LED 색상 선택 (클릭 시 변경)</label>
                             <div class="flex items-center gap-2 flex-wrap" id="color-palette">
@@ -451,59 +267,122 @@
                             </div>
                         </div>
 
-                        <!-- 2단계 & 3단계 시간차 및 이동 설정 -->
                         <div id="timing-controls" class="space-y-2.5 opacity-40 pointer-events-none transition-opacity">
                             <div class="grid grid-cols-2 gap-2">
                                 <div class="bg-slate-950 p-2 rounded-xl border border-slate-800">
-                                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                                        <span>불 들어오는 시간</span>
-                                        <span id="val-light-on" class="text-sky-400 font-bold">0.0초</span>
-                                    </div>
+                                    <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span>불 들어오는 시간</span><span id="val-light-on" class="text-sky-400 font-bold">0.0초</span></div>
                                     <input type="range" id="input-light-on" min="0" max="8" step="0.5" value="0" oninput="updateDroneTiming()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
                                 </div>
                                 <div class="bg-slate-950 p-2 rounded-xl border border-slate-800">
-                                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                                        <span>불 꺼지는 시간</span>
-                                        <span id="val-light-off" class="text-rose-400 font-bold">10.0초</span>
-                                    </div>
+                                    <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span>불 꺼지는 시간</span><span id="val-light-off" class="text-rose-400 font-bold">10.0초</span></div>
                                     <input type="range" id="input-light-off" min="1" max="10" step="0.5" value="10" oninput="updateDroneTiming()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
                                 </div>
                             </div>
 
-                            <!-- 3단계 전용: 나타나는 시간 / 나가는 시간 / 목표 위치 이동 -->
                             <div id="stage3-advanced-timing" class="hidden space-y-2">
                                 <div class="grid grid-cols-2 gap-2">
                                     <div class="bg-slate-950 p-2 rounded-xl border border-slate-800">
-                                        <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                                            <span>나타나는(출발) 시간</span>
-                                            <span id="val-appear" class="text-emerald-400 font-bold">0.0초</span>
-                                        </div>
+                                        <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span>나타나는(출발) 시간</span><span id="val-appear" class="text-emerald-400 font-bold">0.0초</span></div>
                                         <input type="range" id="input-appear" min="0" max="6" step="0.5" value="0" oninput="updateDroneTiming()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
                                     </div>
                                     <div class="bg-slate-950 p-2 rounded-xl border border-slate-800">
-                                        <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                                            <span>나가는(퇴장) 시간</span>
-                                            <span id="val-leave" class="text-amber-400 font-bold">10.0초</span>
-                                        </div>
+                                        <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span>나가는(퇴장) 시간</span><span id="val-leave" class="text-amber-400 font-bold">10.0초</span></div>
                                         <input type="range" id="input-leave" min="2" max="10" step="0.5" value="10" oninput="updateDroneTiming()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
                                     </div>
                                 </div>
-                                
                                 <div class="flex items-center justify-between bg-slate-950 p-2.5 rounded-xl border border-indigo-500/30">
                                     <span class="text-xs text-indigo-300 font-medium">📍 비행 목표 위치 설정</span>
-                                    <button id="btn-set-target" onclick="toggleTargetPickMode()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
-                                        목표 지점 찍기
-                                    </button>
+                                    <button id="btn-set-target" onclick="toggleTargetPickMode()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">목표 지점 찍기</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </aside>
+
+            <!-- 우측 영역: 밤하늘 드론쇼 캔버스 및 실행/저장·공유 컨트롤 (관람 모드 시 전체 12컬럼 확장) -->
+            <section id="stage-section" class="lg:col-span-8 flex flex-col gap-4">
+                <div class="relative rounded-3xl overflow-hidden border-2 border-slate-800 shadow-2xl night-sky flex-1 min-h-[440px] md:min-h-[560px]" id="canvas-container">
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-none z-10">
+                        <div class="bg-slate-950/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-800 flex items-center gap-2">
+                            <span id="sim-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span id="sim-status-text" class="text-xs font-bold text-slate-200">편집 모드 (드론 배치 및 설정)</span>
+                        </div>
+                        <div class="bg-slate-950/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-800 text-xs font-mono text-sky-400 font-bold">
+                            TIME: <span id="timer-display">0.0</span>s / 10.0s
+                        </div>
+                    </div>
+
+                    <div id="target-mode-banner" class="hidden absolute top-16 left-1/2 -translate-x-1/2 bg-indigo-600/95 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg z-20 animate-bounce text-center w-[90%] md:w-auto">
+                        🎯 밤하늘의 원하는 위치를 터치/클릭하면 선택된 드론이 그곳으로 비행합니다!
+                    </div>
+
+                    <div id="draw-mode-banner" class="hidden absolute top-16 left-1/2 -translate-x-1/2 bg-amber-600/95 text-white px-3.5 py-2 rounded-2xl text-xs font-bold shadow-lg z-20 flex flex-wrap items-center justify-center gap-2 w-[92%] md:w-auto">
+                        <span>✏️ 여러 번 나눠 그려도 됩니다! 다 그린 후 [완료] 클릭</span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="clearCustomStrokes()" class="px-2.5 py-1 bg-slate-900/80 text-slate-200 rounded-full text-[11px] hover:bg-slate-800">지우기</button>
+                            <button onclick="finishCustomDraw()" class="px-3 py-1 bg-slate-950 text-amber-300 rounded-full text-[11px] font-black hover:bg-slate-800 shadow">✅ 완료</button>
+                        </div>
+                    </div>
+
+                    <canvas id="sky-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+
+                    <div class="absolute bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-md px-4 py-2.5 border-t border-slate-800/80 flex items-center gap-3">
+                        <span class="text-[11px] font-bold text-slate-400">진행도</span>
+                        <input type="range" id="timeline-scrubber" min="0" max="10" step="0.1" value="0" oninput="scrubTimeline(this.value)" class="flex-1 h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                        <span class="text-[11px] font-mono text-slate-400">10.0s</span>
+                    </div>
+                </div>
+
+                <!-- 하단 메인 액션 바 (실행 + 평가 + 저장 & 공유 버튼 그룹) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+                    <!-- 1줄: 시뮬레이션 시작/정지 및 완성도 평가 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 flex-1 sm:flex-none">
+                            <button id="btn-start-show" onclick="startDroneShow()" class="btn-neon flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black text-sm md:text-base shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2">
+                                <span>🚀 드론쇼 시작!</span>
+                            </button>
+                            <button id="btn-return-drones" onclick="stopAndReturnDrones()" class="btn-neon px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs md:text-sm border border-slate-700 flex items-center justify-center gap-1.5">
+                                <span>🛬 복귀 (정지)</span>
+                            </button>
+                        </div>
+                        <button id="btn-evaluate-mission" onclick="evaluateMission()" class="btn-neon w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs md:text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-1.5">
+                            <span>✨ 완성도 평가하기</span>
+                        </button>
+                    </div>
+
+                    <!-- 2줄: 드론쇼 저장, 불러오기, 공연 단독 공유, 전체 링크 공유, 이미지 캡처 -->
+                    <div id="share-control-bar" class="pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-slate-400 flex items-center gap-1">
+                            <span>📤 저장 및 공유:</span>
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="shareWatchOnlyLink()" class="btn-neon px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white font-bold text-xs shadow flex items-center gap-1.5">
+                                <span>🎬 공연 화면만 공유</span>
+                            </button>
+                            <button onclick="shareDroneShowLink()" class="btn-neon px-3 py-2 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white font-bold text-xs shadow flex items-center gap-1.5">
+                                <span>🔗 편집 포함 공유</span>
+                            </button>
+                            <button onclick="exportShowToFile()" class="btn-neon px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-bold text-xs flex items-center gap-1.5">
+                                <span>💾 쇼 저장</span>
+                            </button>
+                            <button onclick="triggerImportShowFile()" class="btn-neon px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5">
+                                <span>📂 불러오기</span>
+                            </button>
+                            <button onclick="captureShowSnapshot()" class="btn-neon px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold text-xs flex items-center gap-1.5">
+                                <span>📸 장면 캡처</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 
-    <!-- 커스텀 알림/평가 결과 모달 (alert() 대체) -->
+    <!-- 숨겨진 JSON 파일 불러오기 input -->
+    <input type="file" id="import-show-input" accept=".json" class="hidden" onchange="handleImportShowFile(event)">
+
+    <!-- 커스텀 알림/평가 결과 모달 (alert() 대체 + 링크 복사창 지원) -->
     <div id="custom-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
             <div class="text-center">
@@ -511,9 +390,19 @@
                     🎉
                 </div>
                 <h3 id="modal-title" class="text-xl font-black text-white mb-2">미션 평가 결과</h3>
-                <p id="modal-body" class="text-sm text-slate-300 leading-relaxed mb-6">
+                <p id="modal-body" class="text-sm text-slate-300 leading-relaxed mb-4">
                     내용이 여기에 표시됩니다.
                 </p>
+
+                <!-- 공유 링크 표시 및 복사 입력란 -->
+                <div id="modal-share-box" class="hidden mb-5 bg-slate-950 p-3 rounded-2xl border border-indigo-500/40 text-left">
+                    <label id="share-box-label" class="block text-[11px] font-bold text-indigo-300 mb-1.5">공유용 드론쇼 주소 (클릭해 복사)</label>
+                    <div class="flex gap-1.5">
+                        <input type="text" id="share-url-input" readonly class="flex-1 bg-slate-900 text-slate-200 text-xs px-2.5 py-2 rounded-xl border border-slate-700 outline-none select-all">
+                        <button onclick="copyShareUrlFromInput()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0">복사</button>
+                    </div>
+                </div>
+
                 <div class="flex gap-2 justify-center">
                     <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
                         닫기
@@ -539,115 +428,52 @@
             <p class="text-xs text-slate-400 mb-4">
                 직접 그린 도안이 최대 6개까지 저장됩니다. 원하는 도안을 선택해 현재 단계에 바로 적용하거나 삭제할 수 있습니다.
             </p>
-            <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[340px] overflow-y-auto p-1">
-                <!-- JS로 저장된 도안 카드 동적 생성 -->
-            </div>
+            <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[340px] overflow-y-auto p-1"></div>
         </div>
     </div>
 
     <script>
         /**
          * ============================================================================
-         * 단계별 드론쇼 만들기 - 핵심 게임 엔진 및 시뮬레이션 로직 (모바일 반응형 최적화)
+         * 단계별 드론쇼 만들기 - 핵심 게임 엔진 + 저장/공유 + 공연 단독 관람 모드
          * ============================================================================
          */
 
-        // 전역 게임 상태
         const state = {
-            currentStage: 1,          // 1, 2, 3단계
-            currentPresetIdx: 0,      // 현재 선택된 예시 디자인 인덱스 (0~4) 또는 'custom'
-            isDrawingCustom: false,   // 사용자 직접 그리기 모드 여부
-            isPointerDown: false,     // 현재 마우스/터치 누름 상태 여부
-            customStrokes: [],        // 다중 획 배열: [ [{x,y}, ...], [{x,y}, ...] ]
-            savedCustomDesigns: [],   // 누적 저장된 다중 도안 배열 (최대 6개): [{ id, name, points15, points36 }]
-            activeCustomDesignId: null, // 현재 선택된 커스텀 도안 ID
-            customDesignCounter: 1,   // 도안 이름 번호 부여용
-            isPlaying: false,         // 드론쇼 재생 중 여부
-            currentTime: 0,           // 현재 시뮬레이션 시간 (0 ~ 10초)
-            maxDuration: 10.0,        // 총 공연 시간 10초
-            selectedDroneId: null,    // 현재 선택된 드론 ID
-            isPickingTarget: false,   // 3단계 목표 위치 클릭 모드 여부
-            soundEnabled: true,       // 사운드 활성화 여부
-            drones: [],               // 배치된 드론 객체 배열
-            dockDrones: [],           // 도크에 남아있는 드론 ID 배열 (1, 2단계용)
-            stars: [],                // 배경 별빛 파티클
-            draggedDockId: null,      // 도크에서 드래그 중인 드론 ID
-            draggingCanvasDrone: null,// 캔버스 내에서 드래그 이동 중인 드론
-            touchGhostEl: null        // 모바일 터치 드래그 시 손가락을 따라다니는 미리보기 요소
+            currentStage: 1,
+            currentPresetIdx: 0,
+            isWatchOnlyMode: false,   // 공연 화면 단독 관람 모드 여부 (#watch=...)
+            isDrawingCustom: false,
+            isPointerDown: false,
+            customStrokes: [],
+            savedCustomDesigns: [],
+            activeCustomDesignId: null,
+            customDesignCounter: 1,
+            isPlaying: false,
+            currentTime: 0,
+            maxDuration: 10.0,
+            selectedDroneId: null,
+            isPickingTarget: false,
+            soundEnabled: true,
+            drones: [],
+            dockDrones: [],
+            stars: [],
+            draggedDockId: null,
+            draggingCanvasDrone: null,
+            touchGhostEl: null
         };
 
-        // 각 단계별 5종 목표 형상 데이터 (정규화 좌표 0.0 ~ 1.0)
         const stageTemplates = {
             1: {
                 badge: "STAGE 1 · 기초 배치",
                 title: "예시 디자인 드론 아트 완성하기",
                 desc: "5가지 예시 도안 중 하나를 고르거나 [직접 그리기]로 여러 획을 나눠 그린 뒤 [완료]를 눌러 나만의 도안을 만들어 보세요!",
                 presets: [
-                    {
-                        name: "하트",
-                        icon: "❤️",
-                        hintText: "빨간색 하트 (드론 12대)",
-                        targetColor: "#ef4444",
-                        closed: true,
-                        points: [
-                            {x: 0.50, y: 0.35}, {x: 0.42, y: 0.27}, {x: 0.33, y: 0.30},
-                            {x: 0.28, y: 0.40}, {x: 0.33, y: 0.52}, {x: 0.41, y: 0.63},
-                            {x: 0.50, y: 0.73}, {x: 0.59, y: 0.63}, {x: 0.67, y: 0.52},
-                            {x: 0.72, y: 0.40}, {x: 0.67, y: 0.30}, {x: 0.58, y: 0.27}
-                        ]
-                    },
-                    {
-                        name: "스마일",
-                        icon: "😊",
-                        hintText: "노란색 스마일 (드론 12대)",
-                        targetColor: "#eab308",
-                        closed: false,
-                        points: [
-                            {x: 0.42, y: 0.34}, {x: 0.58, y: 0.34},
-                            {x: 0.32, y: 0.48}, {x: 0.36, y: 0.57}, {x: 0.43, y: 0.63},
-                            {x: 0.50, y: 0.65}, {x: 0.57, y: 0.63}, {x: 0.64, y: 0.57},
-                            {x: 0.68, y: 0.48}, {x: 0.50, y: 0.20}, {x: 0.26, y: 0.45}, {x: 0.74, y: 0.45}
-                        ]
-                    },
-                    {
-                        name: "집",
-                        icon: "🏠",
-                        hintText: "하늘색 집 모양 (드론 11대)",
-                        targetColor: "#38bdf8",
-                        closed: true,
-                        points: [
-                            {x: 0.50, y: 0.22}, {x: 0.38, y: 0.34}, {x: 0.28, y: 0.44},
-                            {x: 0.34, y: 0.44}, {x: 0.34, y: 0.68}, {x: 0.50, y: 0.68},
-                            {x: 0.66, y: 0.68}, {x: 0.66, y: 0.44}, {x: 0.72, y: 0.44},
-                            {x: 0.62, y: 0.34}, {x: 0.50, y: 0.54}
-                        ]
-                    },
-                    {
-                        name: "왕관",
-                        icon: "👑",
-                        hintText: "보라색 왕관 (드론 11대)",
-                        targetColor: "#a855f7",
-                        closed: true,
-                        points: [
-                            {x: 0.28, y: 0.64}, {x: 0.26, y: 0.36}, {x: 0.38, y: 0.48},
-                            {x: 0.50, y: 0.28}, {x: 0.62, y: 0.48}, {x: 0.74, y: 0.36},
-                            {x: 0.72, y: 0.64}, {x: 0.58, y: 0.64}, {x: 0.42, y: 0.64},
-                            {x: 0.38, y: 0.56}, {x: 0.62, y: 0.56}
-                        ]
-                    },
-                    {
-                        name: "나무",
-                        icon: "🌲",
-                        hintText: "초록색 나무 (드론 12대)",
-                        targetColor: "#22c55e",
-                        closed: false,
-                        points: [
-                            {x: 0.50, y: 0.20}, {x: 0.38, y: 0.36}, {x: 0.62, y: 0.36},
-                            {x: 0.32, y: 0.52}, {x: 0.68, y: 0.52}, {x: 0.26, y: 0.66},
-                            {x: 0.74, y: 0.66}, {x: 0.45, y: 0.66}, {x: 0.55, y: 0.66},
-                            {x: 0.45, y: 0.78}, {x: 0.55, y: 0.78}, {x: 0.50, y: 0.44}
-                        ]
-                    }
+                    { name: "하트", icon: "❤️", hintText: "빨간색 하트 (드론 12대)", targetColor: "#ef4444", closed: true, points: [{x:0.50,y:0.35},{x:0.42,y:0.27},{x:0.33,y:0.30},{x:0.28,y:0.40},{x:0.33,y:0.52},{x:0.41,y:0.63},{x:0.50,y:0.73},{x:0.59,y:0.63},{x:0.67,y:0.52},{x:0.72,y:0.40},{x:0.67,y:0.30},{x:0.58,y:0.27}] },
+                    { name: "스마일", icon: "😊", hintText: "노란색 스마일 (드론 12대)", targetColor: "#eab308", closed: false, points: [{x:0.42,y:0.34},{x:0.58,y:0.34},{x:0.32,y:0.48},{x:0.36,y:0.57},{x:0.43,y:0.63},{x:0.50,y:0.65},{x:0.57,y:0.63},{x:0.64,y:0.57},{x:0.68,y:0.48},{x:0.50,y:0.20},{x:0.26,y:0.45},{x:0.74,y:0.45}] },
+                    { name: "집", icon: "🏠", hintText: "하늘색 집 모양 (드론 11대)", targetColor: "#38bdf8", closed: true, points: [{x:0.50,y:0.22},{x:0.38,y:0.34},{x:0.28,y:0.44},{x:0.34,y:0.44},{x:0.34,y:0.68},{x:0.50,y:0.68},{x:0.66,y:0.68},{x:0.66,y:0.44},{x:0.72,y:0.44},{x:0.62,y:0.34},{x:0.50,y:0.54}] },
+                    { name: "왕관", icon: "👑", hintText: "보라색 왕관 (드론 11대)", targetColor: "#a855f7", closed: true, points: [{x:0.28,y:0.64},{x:0.26,y:0.36},{x:0.38,y:0.48},{x:0.50,y:0.28},{x:0.62,y:0.48},{x:0.74,y:0.36},{x:0.72,y:0.64},{x:0.58,y:0.64},{x:0.42,y:0.64},{x:0.38,y:0.56},{x:0.62,y:0.56}] },
+                    { name: "나무", icon: "🌲", hintText: "초록색 나무 (드론 12대)", targetColor: "#22c55e", closed: false, points: [{x:0.50,y:0.20},{x:0.38,y:0.36},{x:0.62,y:0.36},{x:0.32,y:0.52},{x:0.68,y:0.52},{x:0.26,y:0.66},{x:0.74,y:0.66},{x:0.45,y:0.66},{x:0.55,y:0.66},{x:0.45,y:0.78},{x:0.55,y:0.78},{x:0.50,y:0.44}] }
                 ]
             },
             2: {
@@ -655,71 +481,11 @@
                 title: "움직이는 빛 (시간차 점등 시퀀스)",
                 desc: "5가지 도안 또는 직접 그린 그림 위에 드론을 배치하고, 각 드론의 '불 들어오는 시간'을 다르게 설정해 파도처럼 빛나게 하세요!",
                 presets: [
-                    {
-                        name: "오각별",
-                        icon: "⭐",
-                        hintText: "노랑 별 (순차 점등 추천)",
-                        targetColor: "#eab308",
-                        closed: true,
-                        points: [
-                            {x: 0.50, y: 0.22}, {x: 0.56, y: 0.38}, {x: 0.73, y: 0.38},
-                            {x: 0.60, y: 0.49}, {x: 0.65, y: 0.66}, {x: 0.50, y: 0.56},
-                            {x: 0.35, y: 0.66}, {x: 0.40, y: 0.49}, {x: 0.27, y: 0.38},
-                            {x: 0.44, y: 0.38}
-                        ]
-                    },
-                    {
-                        name: "파도",
-                        icon: "🌊",
-                        hintText: "하늘색 파도 (왼쪽→오른쪽 점등)",
-                        targetColor: "#38bdf8",
-                        closed: false,
-                        points: [
-                            {x: 0.20, y: 0.50}, {x: 0.27, y: 0.36}, {x: 0.34, y: 0.32},
-                            {x: 0.41, y: 0.42}, {x: 0.48, y: 0.56}, {x: 0.55, y: 0.62},
-                            {x: 0.62, y: 0.52}, {x: 0.69, y: 0.36}, {x: 0.76, y: 0.32},
-                            {x: 0.82, y: 0.46}
-                        ]
-                    },
-                    {
-                        name: "화살표",
-                        icon: "➡️",
-                        hintText: "빨간색 화살표 (추진 점등)",
-                        targetColor: "#ef4444",
-                        closed: false,
-                        points: [
-                            {x: 0.24, y: 0.48}, {x: 0.34, y: 0.48}, {x: 0.44, y: 0.48},
-                            {x: 0.54, y: 0.48}, {x: 0.64, y: 0.48}, {x: 0.74, y: 0.48},
-                            {x: 0.62, y: 0.34}, {x: 0.68, y: 0.41},
-                            {x: 0.62, y: 0.62}, {x: 0.68, y: 0.55}
-                        ]
-                    },
-                    {
-                        name: "나선형",
-                        icon: "🌀",
-                        hintText: "보라색 회오리 (안→밖 점등)",
-                        targetColor: "#a855f7",
-                        closed: false,
-                        points: [
-                            {x: 0.50, y: 0.48}, {x: 0.55, y: 0.45}, {x: 0.56, y: 0.52},
-                            {x: 0.49, y: 0.56}, {x: 0.42, y: 0.50}, {x: 0.44, y: 0.39},
-                            {x: 0.56, y: 0.35}, {x: 0.66, y: 0.44}, {x: 0.64, y: 0.60},
-                            {x: 0.48, y: 0.68}, {x: 0.34, y: 0.58}, {x: 0.34, y: 0.38}
-                        ]
-                    },
-                    {
-                        name: "보석",
-                        icon: "💎",
-                        hintText: "초록색 다이아몬드 (반짝 점등)",
-                        targetColor: "#22c55e",
-                        closed: true,
-                        points: [
-                            {x: 0.40, y: 0.28}, {x: 0.50, y: 0.28}, {x: 0.60, y: 0.28},
-                            {x: 0.70, y: 0.40}, {x: 0.58, y: 0.40}, {x: 0.42, y: 0.40},
-                            {x: 0.30, y: 0.40}, {x: 0.40, y: 0.55}, {x: 0.60, y: 0.55},
-                            {x: 0.50, y: 0.70}
-                        ]
-                    }
+                    { name: "오각별", icon: "⭐", hintText: "노랑 별 (순차 점등 추천)", targetColor: "#eab308", closed: true, points: [{x:0.50,y:0.22},{x:0.56,y:0.38},{x:0.73,y:0.38},{x:0.60,y:0.49},{x:0.65,y:0.66},{x:0.50,y:0.56},{x:0.35,y:0.66},{x:0.40,y:0.49},{x:0.27,y:0.38},{x:0.44,y:0.38}] },
+                    { name: "파도", icon: "🌊", hintText: "하늘색 파도 (왼쪽→오른쪽 점등)", targetColor: "#38bdf8", closed: false, points: [{x:0.20,y:0.50},{x:0.27,y:0.36},{x:0.34,y:0.32},{x:0.41,y:0.42},{x:0.48,y:0.56},{x:0.55,y:0.62},{x:0.62,y:0.52},{x:0.69,y:0.36},{x:0.76,y:0.32},{x:0.82,y:0.46}] },
+                    { name: "화살표", icon: "➡️", hintText: "빨간색 화살표 (추진 점등)", targetColor: "#ef4444", closed: false, points: [{x:0.24,y:0.48},{x:0.34,y:0.48},{x:0.44,y:0.48},{x:0.54,y:0.48},{x:0.64,y:0.48},{x:0.74,y:0.48},{x:0.62,y:0.34},{x:0.68,y:0.41},{x:0.62,y:0.62},{x:0.68,y:0.55}] },
+                    { name: "나선형", icon: "🌀", hintText: "보라색 회오리 (안→밖 점등)", targetColor: "#a855f7", closed: false, points: [{x:0.50,y:0.48},{x:0.55,y:0.45},{x:0.56,y:0.52},{x:0.49,y:0.56},{x:0.42,y:0.50},{x:0.44,y:0.39},{x:0.56,y:0.35},{x:0.66,y:0.44},{x:0.64,y:0.60},{x:0.48,y:0.68},{x:0.34,y:0.58},{x:0.34,y:0.38}] },
+                    { name: "보석", icon: "💎", hintText: "초록색 다이아몬드 (반짝 점등)", targetColor: "#22c55e", closed: true, points: [{x:0.40,y:0.28},{x:0.50,y:0.28},{x:0.60,y:0.28},{x:0.70,y:0.40},{x:0.58,y:0.40},{x:0.42,y:0.40},{x:0.30,y:0.40},{x:0.40,y:0.55},{x:0.60,y:0.55},{x:0.50,y:0.70}] }
                 ]
             },
             3: {
@@ -730,33 +496,341 @@
             }
         };
 
-        // 현재 화면 폭 기준 반응형 스케일 계수 (모든 모바일/PC 기기에서 동일한 비율 유지)
-        function getResponsiveScale() {
-            const w = canvas.width || 600;
-            return Math.max(0.68, Math.min(1.12, w / 680));
+        // ============================================================================
+        // 공연 단독 관람 모드(Watch-Only Mode) UI 제어 및 전환
+        // ============================================================================
+
+        function applyWatchOnlyLayout(enabled) {
+            state.isWatchOnlyMode = enabled;
+            const editorHeader = document.getElementById('editor-header');
+            const viewerHeader = document.getElementById('viewer-header');
+            const editorSidebar = document.getElementById('editor-sidebar');
+            const stageSection = document.getElementById('stage-section');
+            const btnEvaluate = document.getElementById('btn-evaluate-mission');
+            const shareBar = document.getElementById('share-control-bar');
+            const guideCheckbox = document.getElementById('show-guide-overlay');
+
+            if (enabled) {
+                editorHeader.classList.add('hidden');
+                viewerHeader.classList.remove('hidden');
+                editorSidebar.classList.add('hidden');
+                stageSection.className = "lg:col-span-12 flex flex-col gap-4";
+                btnEvaluate.classList.add('hidden');
+                shareBar.classList.add('hidden');
+                guideCheckbox.checked = false;
+                document.getElementById('viewer-stage-info').textContent = `${state.currentStage}단계 창작 드론쇼 (드론 ${state.drones.length}대)`;
+                document.getElementById('sim-status-text').textContent = "관람 대기 중 (아래 [🚀 드론쇼 시작!] 버튼 클릭)";
+            } else {
+                editorHeader.classList.remove('hidden');
+                viewerHeader.classList.add('hidden');
+                editorSidebar.classList.remove('hidden');
+                stageSection.className = "lg:col-span-8 flex flex-col gap-4";
+                btnEvaluate.classList.remove('hidden');
+                shareBar.classList.remove('hidden');
+                guideCheckbox.checked = true;
+            }
+            resizeCanvas();
         }
 
-        // 첫 화면 <-> 게임 화면 전환 함수
+        function exitWatchOnlyMode() {
+            stopAndReturnDrones();
+            applyWatchOnlyLayout(false);
+            if (state.currentStage === 1 || state.currentStage === 2) {
+                const usedIds = new Set(state.drones.map(d => d.id));
+                state.dockDrones = Array.from({ length: 20 }, (_, i) => i + 1).filter(id => !usedIds.has(id));
+                renderDock();
+                renderPresetButtons();
+            }
+            updateInspectorUI();
+            updateMissionProgress();
+            renderCanvas();
+            playSound("E5", "16n");
+            showModal("✏️", "편집 모드로 전환되었습니다!", "이제 드론 위치와 색상, 점등 시간을 자유롭게 수정하거나 새로운 드론쇼를 만들어 보세요!");
+        }
+
+        // ============================================================================
+        // 드론쇼 저장 / 불러오기 / 공유 링크(공연 단독 & 편집 포함) / 캡처
+        // ============================================================================
+
+        function serializeShowData() {
+            return {
+                v: 1,
+                st: state.currentStage,
+                pr: state.currentPresetIdx,
+                acId: state.activeCustomDesignId,
+                designs: state.savedCustomDesigns.map(d => ({
+                    id: d.id,
+                    name: d.name,
+                    p15: d.points15.map(p => [+(p.x.toFixed(3)), +(p.y.toFixed(3)), p.strokeIdx || 0]),
+                    p36: d.points36.map(p => [+(p.x.toFixed(3)), +(p.y.toFixed(3)), p.strokeIdx || 0])
+                })),
+                drones: state.drones.map(d => ({
+                    id: d.id,
+                    sx: +(d.startX.toFixed(3)),
+                    sy: +(d.startY.toFixed(3)),
+                    tx: +(d.targetX.toFixed(3)),
+                    ty: +(d.targetY.toFixed(3)),
+                    c: d.color,
+                    on: d.lightOn,
+                    off: d.lightOff,
+                    ap: d.appearTime,
+                    lv: d.leaveTime
+                }))
+            };
+        }
+
+        function applyShowData(payload, fromSourceLabel = "공유된 드론쇼", watchOnly = false) {
+            if (!payload || !Array.isArray(payload.drones)) {
+                showModal("⚠️", "올바르지 않은 데이터", "드론쇼 데이터를 불러올 수 없습니다.");
+                return;
+            }
+
+            document.getElementById('start-screen').classList.add('hidden');
+            const gameEl = document.getElementById('game-screen');
+            gameEl.classList.remove('hidden');
+            gameEl.classList.add('flex');
+
+            const targetStage = [1, 2, 3].includes(payload.st) ? payload.st : 1;
+            switchStage(targetStage);
+
+            if (Array.isArray(payload.designs) && payload.designs.length > 0) {
+                state.savedCustomDesigns = payload.designs.map(d => ({
+                    id: d.id,
+                    name: d.name,
+                    points15: (d.p15 || []).map(arr => ({ x: arr[0], y: arr[1], strokeIdx: arr[2] || 0 })),
+                    points36: (d.p36 || []).map(arr => ({ x: arr[0], y: arr[1], strokeIdx: arr[2] || 0 }))
+                }));
+                state.activeCustomDesignId = payload.acId || state.savedCustomDesigns[0].id;
+                state.customDesignCounter = state.savedCustomDesigns.length + 1;
+                updateSharedDesignButtons();
+            }
+
+            state.currentPresetIdx = payload.pr !== undefined ? payload.pr : null;
+
+            state.drones = payload.drones.map(item => ({
+                id: item.id,
+                startX: item.sx,
+                startY: item.sy,
+                targetX: item.tx !== undefined ? item.tx : item.sx,
+                targetY: item.ty !== undefined ? item.ty : item.sy,
+                x: item.sx,
+                y: item.sy,
+                color: item.c || '#38bdf8',
+                lightOn: item.on !== undefined ? item.on : 0,
+                lightOff: item.off !== undefined ? item.off : 10,
+                appearTime: item.ap !== undefined ? item.ap : 0,
+                leaveTime: item.lv !== undefined ? item.lv : 10,
+                trail: []
+            }));
+
+            applyWatchOnlyLayout(watchOnly);
+
+            if (!watchOnly) {
+                if (targetStage === 1 || targetStage === 2) {
+                    const usedIds = new Set(state.drones.map(d => d.id));
+                    state.dockDrones = Array.from({ length: 20 }, (_, i) => i + 1).filter(id => !usedIds.has(id));
+                    renderDock();
+                    renderPresetButtons();
+                }
+                drawPreviewMiniCanvas();
+                updateInspectorUI();
+                updateMissionProgress();
+                renderCanvas();
+                playSound("C6", "8n");
+                showModal("🎉", `${fromSourceLabel} 불러오기 완료!`, `총 ${state.drones.length}대의 드론 설정이 복원되었습니다.\n[🚀 드론쇼 시작!] 버튼을 눌러 공연을 감상해 보세요!`);
+            } else {
+                renderCanvas();
+            }
+        }
+
+        function encodeBase64Unicode(str) {
+            return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (_, p1) => String.fromCharCode('0x' + p1)));
+        }
+        function decodeBase64Unicode(str) {
+            return decodeURIComponent(Array.prototype.map.call(atob(str), c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+        }
+
+        // 공연 화면만 단독 공유 (#watch=...)
+        function shareWatchOnlyLink() {
+            if (state.drones.length === 0) {
+                showModal("🛸", "공유할 드론이 없습니다", "먼저 밤하늘에 드론을 배치한 뒤 공유 링크를 생성해 주세요!");
+                return;
+            }
+            try {
+                const data = serializeShowData();
+                const encoded = encodeBase64Unicode(JSON.stringify(data));
+                const baseUrl = window.location.href.split('#')[0].split('?')[0];
+                const shareUrl = `${baseUrl}#watch=${encoded}`;
+
+                const urlInput = document.getElementById('share-url-input');
+                urlInput.value = shareUrl;
+                document.getElementById('share-box-label').textContent = "🎬 공연 단독 관람 링크 (클릭해 복사)";
+                document.getElementById('modal-share-box').classList.remove('hidden');
+                document.getElementById('modal-next-btn').classList.add('hidden');
+
+                urlInput.select();
+                urlInput.setSelectionRange(0, 99999);
+                let copied = false;
+                try { copied = document.execCommand('copy'); } catch (err) {}
+
+                playSound("G5", "16n");
+                showModal(
+                    "🎬",
+                    copied ? "공연 화면 전용 링크가 복사되었습니다!" : "공연 화면 전용 링크가 생성되었습니다!",
+                    "이 링크로 접속하면 복잡한 편집 도구 없이 밤하늘 드론쇼 공연 화면만 크게 나타나 바로 감상할 수 있습니다!"
+                );
+            } catch (e) {
+                showModal("⚠️", "링크 생성 오류", "데이터가 너무 커서 링크 생성에 실패했습니다. [💾 쇼 저장] 기능을 이용해 파일로 공유해 주세요!");
+            }
+        }
+
+        // 편집 화면 포함 전체 공유 (#show=...)
+        function shareDroneShowLink() {
+            if (state.drones.length === 0) {
+                showModal("🛸", "공유할 드론이 없습니다", "먼저 밤하늘에 드론을 배치한 뒤 공유 링크를 생성해 주세요!");
+                return;
+            }
+            try {
+                const data = serializeShowData();
+                const encoded = encodeBase64Unicode(JSON.stringify(data));
+                const baseUrl = window.location.href.split('#')[0].split('?')[0];
+                const shareUrl = `${baseUrl}#show=${encoded}`;
+
+                const urlInput = document.getElementById('share-url-input');
+                urlInput.value = shareUrl;
+                document.getElementById('share-box-label').textContent = "🔗 편집 및 감상 공용 주소 (클릭해 복사)";
+                document.getElementById('modal-share-box').classList.remove('hidden');
+                document.getElementById('modal-next-btn').classList.add('hidden');
+
+                urlInput.select();
+                urlInput.setSelectionRange(0, 99999);
+                let copied = false;
+                try { copied = document.execCommand('copy'); } catch (err) {}
+
+                playSound("E5", "16n");
+                showModal(
+                    "🔗",
+                    copied ? "편집 포함 공유 링크가 복사되었습니다!" : "공유 링크가 생성되었습니다!",
+                    "이 링크로 접속하면 내가 만든 드론쇼를 감상하고 이어서 수정도 할 수 있습니다!"
+                );
+            } catch (e) {
+                showModal("⚠️", "링크 생성 오류", "데이터가 너무 커서 링크 생성에 실패했습니다. [💾 쇼 저장] 기능을 이용해 파일로 공유해 주세요!");
+            }
+        }
+
+        function copyShareUrlFromInput() {
+            const urlInput = document.getElementById('share-url-input');
+            urlInput.select();
+            urlInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            playSound("G5", "32n");
+            showModal("✅", "클립보드에 복사 완료!", "원하는 곳에 붙여넣기(Ctrl+V 또는 길게 눌러 붙여넣기) 하세요.");
+        }
+
+        function exportShowToFile() {
+            if (state.drones.length === 0) {
+                showModal("🛸", "저장할 드론이 없습니다", "먼저 밤하늘에 드론을 배치해 주세요!");
+                return;
+            }
+            const data = serializeShowData();
+            const jsonStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const now = new Date();
+            const stamp = `${now.getMonth() + 1}${now.getDate()}_${now.getHours()}${now.getMinutes()}`;
+            a.href = url;
+            a.download = `drone_show_stage${state.currentStage}_${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            playSound("C6", "16n");
+            showModal("💾", "드론쇼 파일 저장 완료!", "내 기기의 다운로드 폴더에 드론쇼 설정 파일(.json)이 저장되었습니다.\n언제든 [📂 불러오기] 버튼으로 다시 열 수 있습니다.");
+        }
+
+        function triggerImportShowFile() {
+            const input = document.getElementById('import-show-input');
+            input.value = '';
+            input.click();
+        }
+
+        function handleImportShowFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    applyShowData(parsed, "저장된 드론쇼 파일", false);
+                } catch (err) {
+                    showModal("⚠️", "파일 읽기 실패", "올바른 드론쇼(.json) 파일이 아닙니다.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function captureShowSnapshot() {
+            renderCanvas();
+            try {
+                const dataUrl = canvas.toDataURL("image/png");
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = `drone_show_capture_${Date.now()}.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                playSound("G5", "16n");
+                showModal("📸", "밤하늘 장면 캡처 완료!", "현재 드론쇼 화면이 이미지 파일(.png)로 저장되었습니다!");
+            } catch (e) {
+                showModal("⚠️", "캡처 오류", "이미지를 저장하는 중 문제가 발생했습니다.");
+            }
+        }
+
+        function checkSharedUrlOnLoad() {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith("#watch=")) {
+                try {
+                    const encoded = hash.slice(7);
+                    const parsed = JSON.parse(decodeBase64Unicode(encoded));
+                    applyShowData(parsed, "공연 관람", true);
+                } catch (e) {
+                    console.warn("Watch URL parse failed:", e);
+                }
+            } else if (hash && hash.startsWith("#show=")) {
+                try {
+                    const encoded = hash.slice(6);
+                    const parsed = JSON.parse(decodeBase64Unicode(encoded));
+                    applyShowData(parsed, "친구가 공유한 드론쇼", false);
+                } catch (e) {
+                    console.warn("Show URL parse failed:", e);
+                }
+            }
+        }
+
+        // ============================================================================
+        // 기존 화면 전환 / 도안 / 갤러리 / 오디오 / 시뮬레이션 엔진
+        // ============================================================================
+
         function enterGameAtStage(stageNum) {
             document.getElementById('start-screen').classList.add('hidden');
             const gameEl = document.getElementById('game-screen');
             gameEl.classList.remove('hidden');
             gameEl.classList.add('flex');
-            resizeCanvas();
+            applyWatchOnlyLayout(false);
             switchStage(stageNum);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function returnToStartScreen() {
             stopAndReturnDrones();
             state.isDrawingCustom = false;
+            applyWatchOnlyLayout(false);
             document.getElementById('game-screen').classList.add('hidden');
             document.getElementById('game-screen').classList.remove('flex');
             document.getElementById('start-screen').classList.remove('hidden');
             playSound("C5", "16n");
         }
 
-        // 현재 활성화된 목표 도안 객체 반환
         function getActiveDesign() {
             if (state.currentPresetIdx === null) return null;
             if (state.currentPresetIdx === 'custom') {
@@ -781,24 +855,20 @@
             return presets[state.currentPresetIdx] || presets[0];
         }
 
-        // 내 도안함 버튼 개수 및 활성화 표시 갱신
         function updateSharedDesignButtons() {
             const count = state.savedCustomDesigns.length;
             const btn12 = document.getElementById('btn-load-shared-12');
             const btnS3 = document.getElementById('btn-load-shared-s3');
             if (btn12) {
                 btn12.textContent = `📂 내 도안함 (${count})`;
-                if (count > 0) btn12.classList.remove('opacity-50');
-                else btn12.classList.add('opacity-50');
+                btn12.classList.toggle('opacity-50', count === 0);
             }
             if (btnS3) {
                 btnS3.textContent = `📂 내 도안함 (${count})`;
-                if (count > 0) btnS3.classList.remove('opacity-50');
-                else btnS3.classList.add('opacity-50');
+                btnS3.classList.toggle('opacity-50', count === 0);
             }
         }
 
-        // 다중 도안 갤러리 모달 열기
         function openCustomGalleryModal() {
             if (state.savedCustomDesigns.length === 0) {
                 showModal("📂", "내 도안함이 비어 있습니다", "먼저 [✏️ 직접 그리기] 버튼을 눌러 밤하늘에 그림을 그린 뒤 [✅ 완료]를 누르면 내 도안함에 최대 6개까지 저장됩니다!");
@@ -813,7 +883,6 @@
             document.getElementById('gallery-modal').classList.add('hidden');
         }
 
-        // 갤러리 내부 도안 썸네일 카드 렌더링
         function renderGalleryGrid() {
             const grid = document.getElementById('gallery-grid');
             const badge = document.getElementById('gallery-count-badge');
@@ -911,15 +980,11 @@
                 }
             }
 
-            if (state.savedCustomDesigns.length === 0) {
-                closeGalleryModal();
-            } else {
-                renderGalleryGrid();
-            }
+            if (state.savedCustomDesigns.length === 0) closeGalleryModal();
+            else renderGalleryGrid();
             playSound("A3", "32n");
         }
 
-        // 3단계에서 선택된 내 도안(36포인트)을 목표 대형으로 자동 세팅
         function applyCustomDesignToStage3() {
             stopAndReturnDrones();
             const designObj = state.savedCustomDesigns.find(d => d.id === state.activeCustomDesignId)
@@ -954,13 +1019,8 @@
             showModal("🎨", `'${designObj.name}' 3단계 비행 세팅 완료!`, "36대의 드론이 하단에서 이륙해 선택한 그림 대형을 완성하도록 설정되었습니다.\n[🚀 드론쇼 시작!] 버튼으로 확인해 보세요!");
         }
 
-        // Tone.js 오디오 시스템 (효과음 + 감성적인 배경음악 + 작고 부드러운 드론 프로펠러 소리)
-        let synth = null;
-        let bgmSynth = null;
-        let bgmPadSynth = null;
-        let bgmLoop = null;
-        let droneHumOsc = null;
-        let droneHumGain = null;
+        // Tone.js 오디오 시스템
+        let synth = null, bgmSynth = null, bgmPadSynth = null, bgmLoop = null, droneHumOsc = null, droneHumGain = null;
 
         function playSound(freq = "C5", duration = "16n") {
             if (!state.soundEnabled) return;
@@ -972,22 +1032,15 @@
                     }).toDestination();
                     synth.volume.value = -14;
                 }
-                if (Tone.context.state !== 'running') {
-                    Tone.start();
-                }
+                if (Tone.context.state !== 'running') Tone.start();
                 synth.triggerAttackRelease(freq, duration);
-            } catch (e) {
-                console.warn("Audio play skipped:", e);
-            }
+            } catch (e) {}
         }
 
-        // 드론쇼 시작 시 감성적인 배경음악(BGM) 및 아주 작은 드론 프로펠러 사운드 재생
         function startShowAudio() {
             if (!state.soundEnabled) return;
             try {
-                if (Tone.context.state !== 'running') {
-                    Tone.start();
-                }
+                if (Tone.context.state !== 'running') Tone.start();
                 stopShowAudio();
 
                 bgmSynth = new Tone.PolySynth(Tone.Synth, {
@@ -1008,19 +1061,13 @@
                     "F3", "A3", "C4", "E4", "F4", "E4", "C4", "A3",
                     "G3", "B3", "D4", "G4", "B4", "G4", "D4", "B3"
                 ];
-                const chords = [
-                    ["C3", "G3", "E4"],
-                    ["A2", "E3", "C4"],
-                    ["F2", "C3", "A3"],
-                    ["G2", "D3", "B3"]
-                ];
+                const chords = [["C3", "G3", "E4"], ["A2", "E3", "C4"], ["F2", "C3", "A3"], ["G2", "D3", "B3"]];
                 let step = 0;
                 bgmLoop = new Tone.Loop((time) => {
                     const note = melodyNotes[step % melodyNotes.length];
                     bgmSynth.triggerAttackRelease(note, "8n", time);
                     if (step % 8 === 0) {
-                        const chord = chords[Math.floor(step / 8) % chords.length];
-                        bgmPadSynth.triggerAttackRelease(chord, "1m", time);
+                        bgmPadSynth.triggerAttackRelease(chords[Math.floor(step / 8) % chords.length], "1m", time);
                     }
                     step++;
                 }, "8n").start(0);
@@ -1034,38 +1081,17 @@
                     Tone.Transport.bpm.value = 112;
                     Tone.Transport.start();
                 }
-            } catch (e) {
-                console.warn("BGM start skipped:", e);
-            }
+            } catch (e) {}
         }
 
         function stopShowAudio() {
             try {
-                if (bgmLoop) {
-                    bgmLoop.stop();
-                    bgmLoop.dispose();
-                    bgmLoop = null;
-                }
-                if (bgmSynth) {
-                    bgmSynth.dispose();
-                    bgmSynth = null;
-                }
-                if (bgmPadSynth) {
-                    bgmPadSynth.dispose();
-                    bgmPadSynth = null;
-                }
-                if (droneHumOsc) {
-                    droneHumOsc.stop();
-                    droneHumOsc.dispose();
-                    droneHumOsc = null;
-                }
-                if (droneHumGain) {
-                    droneHumGain.dispose();
-                    droneHumGain = null;
-                }
-            } catch (e) {
-                console.warn("BGM stop skipped:", e);
-            }
+                if (bgmLoop) { bgmLoop.stop(); bgmLoop.dispose(); bgmLoop = null; }
+                if (bgmSynth) { bgmSynth.dispose(); bgmSynth = null; }
+                if (bgmPadSynth) { bgmPadSynth.dispose(); bgmPadSynth = null; }
+                if (droneHumOsc) { droneHumOsc.stop(); droneHumOsc.dispose(); droneHumOsc = null; }
+                if (droneHumGain) { droneHumGain.dispose(); droneHumGain = null; }
+            } catch (e) {}
         }
 
         function toggleSound() {
@@ -1073,20 +1099,15 @@
             document.querySelectorAll('.sound-toggle-btn').forEach(btn => {
                 btn.textContent = state.soundEnabled ? "🔊" : "🔇";
             });
-            if (!state.soundEnabled) {
-                stopShowAudio();
-            } else if (state.isPlaying) {
-                startShowAudio();
-            }
+            if (!state.soundEnabled) stopShowAudio();
+            else if (state.isPlaying) startShowAudio();
         }
 
-        // 캔버스 및 컨텍스트 참조
         const canvas = document.getElementById('sky-canvas');
         const ctx = canvas.getContext('2d');
         const previewCanvas = document.getElementById('preview-canvas');
         const previewCtx = previewCanvas.getContext('2d');
 
-        // 반응형 캔버스 크기 조정 (모든 기기의 가로/세로 크기에 실시간 대응)
         function resizeCanvas() {
             const container = document.getElementById('canvas-container');
             if (!container || container.clientWidth === 0) return;
@@ -1096,7 +1117,6 @@
             renderCanvas();
         }
 
-        // 밤하늘 배경 별 생성
         function generateStars() {
             state.stars = [];
             for (let i = 0; i < 95; i++) {
@@ -1110,9 +1130,6 @@
             }
         }
 
-        /**
-         * 단계 전환 함수
-         */
         function switchStage(stageNum) {
             state.currentStage = stageNum;
             state.currentPresetIdx = (stageNum === 3) ? null : 0;
@@ -1135,9 +1152,9 @@
 
             document.querySelectorAll('.stage-tab').forEach((btn, idx) => {
                 if (idx + 1 === stageNum) {
-                    btn.className = "stage-tab flex-1 md:flex-none px-2.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[11px] md:text-sm font-bold transition-all bg-sky-600 text-white shadow-md";
+                    btn.className = "stage-tab px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-sky-600 text-white shadow-md";
                 } else {
-                    btn.className = "stage-tab flex-1 md:flex-none px-2.5 md:px-3.5 py-1.5 md:py-2 rounded-xl text-[11px] md:text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800";
+                    btn.className = "stage-tab px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800";
                 }
             });
 
@@ -1171,9 +1188,6 @@
             playSound("E5", "16n");
         }
 
-        /**
-         * 단계별 예시 디자인 5종 버튼 렌더링 및 선택
-         */
         function renderPresetButtons() {
             const grid = document.getElementById('preset-buttons-grid');
             grid.innerHTML = '';
@@ -1222,9 +1236,6 @@
             }
         }
 
-        /**
-         * 사용자 직접 그리기 (기존 배치된 드론 모두 회수 후 백지에서 다중 획 그리기)
-         */
         function toggleCustomDrawMode() {
             if (!state.isDrawingCustom) {
                 state.isDrawingCustom = true;
@@ -1271,9 +1282,6 @@
                     btnS3.textContent = "✏️ 그리는 중... (완료 클릭)";
                 }
 
-                // 모바일에서도 그리기 시작 시 캔버스 상단으로 부드럽게 스크롤 이동
-                document.getElementById('canvas-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
-
                 renderCanvas();
                 playSound("G5", "16n");
             } else {
@@ -1298,7 +1306,6 @@
                 const pts15 = resampleMultiStrokes(validStrokes, 15);
                 const pts36 = resampleMultiStrokes(validStrokes, 36);
 
-                // 다중 도안 갤러리에 누적 저장 (최대 6개 유지)
                 const newDesignId = `custom_${Date.now()}`;
                 const newDesignName = `내 도안 #${state.customDesignCounter++}`;
                 if (state.savedCustomDesigns.length >= 6) {
@@ -1335,7 +1342,6 @@
             renderCanvas();
         }
 
-        // 여러 개의 획(다중 획) 각각의 길이에 비례해 균일한 포인트 샘플링
         function resampleMultiStrokes(strokes, maxTotalPoints) {
             const strokeLengths = strokes.map(stroke => {
                 if (stroke.length === 1) return 0.02;
@@ -1366,9 +1372,6 @@
             return result.slice(0, maxTotalPoints);
         }
 
-        /**
-         * 3단계 전용: 전체 드론을 하단 이륙장(지상)으로 내보내기
-         */
         function sendAllDronesToBottom() {
             if (state.currentStage !== 3) return;
             stopAndReturnDrones();
@@ -1394,9 +1397,6 @@
             showModal("⬇️", "전체 드론 하단 대기 완료!", "36대의 드론이 모두 하단 이륙장으로 내려왔습니다.\n원하는 드론을 위로 드래그해 배치하거나 클릭하여 목표 위치를 새롭게 설정해 보세요!");
         }
 
-        /**
-         * 3단계 자동 연출 프리셋 (파도타기 / 불꽃놀이)
-         */
         function applyPresetWave() {
             state.currentPresetIdx = null;
             drawPreviewMiniCanvas();
@@ -1415,7 +1415,7 @@
             });
             renderCanvas();
             playSound("G5", "16n");
-            showModal("🌊", "파도타기 시퀀스 적용 완료!", "상단의 [🚀 드론쇼 시작!] 버튼을 눌러 화려한 파도 비행을 감상하세요.");
+            showModal("🌊", "파도타기 시퀀스 적용 완료!", "하단의 [🚀 드론쇼 시작!] 버튼을 눌러 화려한 파도 비행을 감상하세요.");
         }
 
         function applyPresetFirework() {
@@ -1441,9 +1441,6 @@
             showModal("🎆", "불꽃놀이 시퀀스 적용 완료!", "중앙에서 쏘아 올려져 밤하늘에 거대한 불꽃으로 퍼지는 군집 비행을 감상해 보세요!");
         }
 
-        /**
-         * 드론쇼 시뮬레이션 재생 및 정지
-         */
         let animFrameId = null;
         let lastTimestamp = 0;
 
@@ -1452,9 +1449,8 @@
                 showModal("🛸", "배치된 드론이 없습니다", "먼저 드론 보관함에서 밤하늘로 드론을 드래그해 배치해 주세요!");
                 return;
             }
-            if (state.isDrawingCustom) {
-                finishCustomDraw();
-            }
+            if (state.isDrawingCustom) finishCustomDraw();
+
             state.isPlaying = true;
             state.currentTime = 0;
             state.isPickingTarget = false;
@@ -1463,14 +1459,10 @@
 
             document.getElementById('target-mode-banner').classList.add('hidden');
             document.getElementById('draw-mode-banner').classList.add('hidden');
-            
-            document.getElementById('sim-status-dot').className = "w-2 h-2 rounded-full bg-rose-500 animate-ping shrink-0";
+            document.getElementById('sim-status-dot').className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping";
             document.getElementById('sim-status-text').textContent = "드론쇼 공연 중 (LIVE · BGM 재생 중)";
-            
-            document.getElementById('canvas-container').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
             startShowAudio();
-
             lastTimestamp = performance.now();
             if (animFrameId) cancelAnimationFrame(animFrameId);
             animFrameId = requestAnimationFrame(simulationLoop);
@@ -1490,8 +1482,10 @@
 
             document.getElementById('timeline-scrubber').value = 0;
             document.getElementById('timer-display').textContent = "0.0";
-            document.getElementById('sim-status-dot').className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
-            document.getElementById('sim-status-text').textContent = "편집 모드 (드론 배치 및 설정)";
+            document.getElementById('sim-status-dot').className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+            document.getElementById('sim-status-text').textContent = state.isWatchOnlyMode
+                ? "관람 대기 중 (아래 [🚀 드론쇼 시작!] 버튼 클릭)"
+                : "편집 모드 (드론 배치 및 설정)";
             renderCanvas();
         }
 
@@ -1514,7 +1508,7 @@
                 state.currentTime = state.maxDuration;
                 state.isPlaying = false;
                 stopShowAudio();
-                document.getElementById('sim-status-dot').className = "w-2 h-2 rounded-full bg-sky-400 shrink-0";
+                document.getElementById('sim-status-dot').className = "w-2.5 h-2.5 rounded-full bg-sky-400";
                 document.getElementById('sim-status-text').textContent = "공연 종료! (다시 보려면 시작 버튼 클릭)";
                 playSound("C6", "4n");
             }
@@ -1530,9 +1524,6 @@
             }
         }
 
-        /**
-         * 특정 시간(t)에서의 드론 위치 및 궤적(트레일) 계산
-         */
         function updateDronesAtTime(t) {
             state.drones.forEach(d => {
                 if (state.currentStage === 3) {
@@ -1562,14 +1553,10 @@
             });
         }
 
-        /**
-         * 메인 밤하늘 캔버스 렌더링 (화면 폭 비례 스케일링 적용으로 모든 기기에서 동일한 비율 유지)
-         */
         function renderCanvas() {
             const w = canvas.width;
             const h = canvas.height;
             if (!w || !h) return;
-            const uiScale = getResponsiveScale();
             ctx.clearRect(0, 0, w, h);
 
             if (state.isPlaying) {
@@ -1606,13 +1593,13 @@
             ctx.lineTo(w, groundY);
             ctx.stroke();
 
-            const showGuide = document.getElementById('show-guide-overlay').checked;
+            const showGuide = !state.isWatchOnlyMode && document.getElementById('show-guide-overlay').checked;
             const activeDesign = getActiveDesign();
             if (showGuide && activeDesign && activeDesign.points.length > 0 && !state.isDrawingCustom) {
                 ctx.save();
                 ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
                 ctx.setLineDash([5, 5]);
-                ctx.lineWidth = 2 * uiScale;
+                ctx.lineWidth = 2;
 
                 if (state.currentPresetIdx === 'custom') {
                     let prevPt = null;
@@ -1637,9 +1624,8 @@
                 ctx.restore();
 
                 activeDesign.points.forEach((pt, idx) => {
-                    const guideR = (state.currentStage === 3 ? 6 : 10) * uiScale;
                     ctx.beginPath();
-                    ctx.arc(pt.x * w, pt.y * h, guideR, 0, Math.PI * 2);
+                    ctx.arc(pt.x * w, pt.y * h, state.currentStage === 3 ? 6 : 10, 0, Math.PI * 2);
                     ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
                     ctx.fill();
                     ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
@@ -1648,7 +1634,7 @@
 
                     if (state.currentStage === 2) {
                         ctx.fillStyle = 'rgba(255,255,255,0.65)';
-                        ctx.font = `${Math.max(9, Math.round(10 * uiScale))}px sans-serif`;
+                        ctx.font = '10px sans-serif';
                         ctx.textAlign = 'center';
                         ctx.fillText(`${idx + 1}`, pt.x * w, pt.y * h + 3);
                     }
@@ -1658,7 +1644,7 @@
             if (state.isDrawingCustom && state.customStrokes.length > 0) {
                 ctx.save();
                 ctx.strokeStyle = '#fbbf24';
-                ctx.lineWidth = 4 * uiScale;
+                ctx.lineWidth = 4;
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
                 ctx.shadowColor = '#f59e0b';
@@ -1679,7 +1665,7 @@
                 ctx.restore();
             }
 
-            if (!state.isPlaying && state.currentStage === 3 && state.selectedDroneId !== null) {
+            if (!state.isWatchOnlyMode && !state.isPlaying && state.currentStage === 3 && state.selectedDroneId !== null) {
                 const sel = state.drones.find(d => d.id === state.selectedDroneId);
                 if (sel && (sel.startX !== sel.targetX || sel.startY !== sel.targetY)) {
                     ctx.save();
@@ -1692,7 +1678,7 @@
                     ctx.stroke();
 
                     ctx.beginPath();
-                    ctx.arc(sel.targetX * w, sel.targetY * h, 8 * uiScale, 0, Math.PI * 2);
+                    ctx.arc(sel.targetX * w, sel.targetY * h, 8, 0, Math.PI * 2);
                     ctx.fillStyle = 'rgba(129, 140, 248, 0.45)';
                     ctx.fill();
                     ctx.restore();
@@ -1712,7 +1698,7 @@
                     for (let i = 1; i < d.trail.length; i++) {
                         const tAlpha = (i / d.trail.length) * 0.45;
                         ctx.strokeStyle = hexToRgba(d.color, tAlpha);
-                        ctx.lineWidth = (i / d.trail.length) * 4 * uiScale;
+                        ctx.lineWidth = (i / d.trail.length) * 4;
                         ctx.beginPath();
                         ctx.moveTo(d.trail[i - 1].x * w, d.trail[i - 1].y * h);
                         ctx.lineTo(d.trail[i].x * w, d.trail[i].y * h);
@@ -1723,7 +1709,7 @@
 
                 if (isLightActive) {
                     const pulse = state.isPlaying ? (1 + 0.2 * Math.sin(state.currentTime * 8 + d.id)) : 1;
-                    const glowRadius = (state.isPlaying ? 34 : 26) * pulse * uiScale;
+                    const glowRadius = (state.isPlaying ? 34 : 26) * pulse;
                     const glow = ctx.createRadialGradient(px, py, 2, px, py, glowRadius);
                     glow.addColorStop(0, '#ffffff');
                     glow.addColorStop(0.25, d.color);
@@ -1738,7 +1724,7 @@
                         ctx.save();
                         ctx.strokeStyle = hexToRgba('#ffffff', 0.65);
                         ctx.lineWidth = 1.2;
-                        const flareLen = 14 * pulse * uiScale;
+                        const flareLen = 14 * pulse;
                         ctx.beginPath();
                         ctx.moveTo(px - flareLen, py);
                         ctx.lineTo(px + flareLen, py);
@@ -1749,43 +1735,42 @@
                     }
                 }
 
-                const armX = 9 * uiScale;
-                const armY = 5 * uiScale;
                 ctx.strokeStyle = isLightActive ? '#e2e8f0' : '#475569';
-                ctx.lineWidth = Math.max(1.5, 2 * uiScale);
+                ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(px - armX, py - armY);
-                ctx.lineTo(px + armX, py + armY);
-                ctx.moveTo(px + armX, py - armY);
-                ctx.lineTo(px - armX, py + armY);
+                ctx.moveTo(px - 9, py - 5);
+                ctx.lineTo(px + 9, py + 5);
+                ctx.moveTo(px + 9, py - 5);
+                ctx.lineTo(px - 9, py + 5);
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.arc(px, py, 6.5 * uiScale, 0, Math.PI * 2);
+                ctx.arc(px, py, 6.5, 0, Math.PI * 2);
                 ctx.fillStyle = isLightActive ? d.color : '#1e293b';
                 ctx.fill();
                 ctx.lineWidth = 1.5;
                 ctx.strokeStyle = isLightActive ? '#ffffff' : '#64748b';
                 ctx.stroke();
 
-                if (d.id === state.selectedDroneId && !state.isPlaying) {
+                if (!state.isWatchOnlyMode && d.id === state.selectedDroneId && !state.isPlaying) {
                     ctx.beginPath();
-                    ctx.arc(px, py, 16 * uiScale, 0, Math.PI * 2);
+                    ctx.arc(px, py, 16, 0, Math.PI * 2);
                     ctx.strokeStyle = '#38bdf8';
                     ctx.lineWidth = 2;
                     ctx.stroke();
                 }
 
-                if (!state.isPlaying) {
+                // 공연 단독 관람 모드에서는 드론 번호 텍스트를 숨겨 순수 공연 화면만 출력
+                if (!state.isPlaying && !state.isWatchOnlyMode) {
                     ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-                    ctx.font = `bold ${Math.max(9, Math.round(10 * uiScale))}px sans-serif`;
+                    ctx.font = 'bold 10px sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(`#${d.id}`, px, py - 11 * uiScale);
+                    ctx.fillText(`#${d.id}`, px, py - 11);
 
                     if (state.currentStage >= 2 && d.lightOn > 0) {
                         ctx.fillStyle = '#38bdf8';
-                        ctx.font = `${Math.max(8, Math.round(9 * uiScale))}px sans-serif`;
-                        ctx.fillText(`${d.lightOn}s`, px, py + 18 * uiScale);
+                        ctx.font = '9px sans-serif';
+                        ctx.fillText(`${d.lightOn}s`, px, py + 18);
                     }
                 }
             });
@@ -1862,7 +1847,7 @@
                 if (rate >= 75) {
                     nextBtn.classList.remove('hidden');
                     playSound("C6", "8n");
-                    showModal(activeDesign.icon, `1단계 '${activeDesign.name}' 드론쇼 성공! (${rate}%)`, `멋진 대형이 완성되었습니다! (색상 일치: ${colorMatched}대)\n[🚀 드론쇼 시작!] 버튼으로 멋진 야간 공연을 감상하거나 2단계로 도전해 보세요!`);
+                    showModal(activeDesign.icon, `1단계 '${activeDesign.name}' 드론쇼 성공! (${rate}%)`, `멋진 대형이 완성되었습니다! (색상 일치: ${colorMatched}대)\n[🎬 공연 화면만 공유]로 친구들에게 내 드론쇼 공연을 자랑해 보세요!`);
                 } else {
                     nextBtn.classList.add('hidden');
                     showModal("🛸", `조금 더 배치해 보세요! (일치율 ${rate}%)`, `밤하늘의 가이드선 원 위에 드론 ${activeDesign.points.length}대를 올리고, 클릭해서 LED 색상을 꾸며주세요!`);
@@ -1880,7 +1865,7 @@
             } else {
                 nextBtn.classList.add('hidden');
                 playSound("G6", "8n");
-                showModal("✨", "나만의 창작 드론쇼 완성!", "36대 군집 드론의 위치 이동과 점등 타이밍을 훌륭하게 연출했습니다. [🚀 드론쇼 시작!] 버튼으로 학급 친구들에게 작품을 발표해 보세요!");
+                showModal("✨", "나만의 창작 드론쇼 완성!", "36대 군집 드론의 위치 이동과 점등 타이밍을 훌륭하게 연출했습니다.\n하단의 [🎬 공연 화면만 공유]로 학급 친구들과 공연을 감상해 보세요!");
             }
         }
 
@@ -1951,13 +1936,9 @@
 
                     item.addEventListener('dragstart', (e) => {
                         state.draggedDockId = id;
-                        if (e.dataTransfer) {
-                            e.dataTransfer.setData('text/plain', String(id));
-                        }
+                        if (e.dataTransfer) e.dataTransfer.setData('text/plain', String(id));
                     });
-                    item.addEventListener('dragend', () => {
-                        state.draggedDockId = null;
-                    });
+                    item.addEventListener('dragend', () => { state.draggedDockId = null; });
 
                     item.addEventListener('touchstart', (e) => {
                         if (e.touches.length > 0) {
@@ -2022,12 +2003,7 @@
 
         function handleDockDropAtClientPos(id, clientX, clientY) {
             const rect = canvas.getBoundingClientRect();
-            if (
-                clientX >= rect.left &&
-                clientX <= rect.right &&
-                clientY >= rect.top &&
-                clientY <= rect.bottom
-            ) {
+            if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
                 const nx = Math.max(0.04, Math.min(0.96, (clientX - rect.left) / rect.width));
                 const ny = Math.max(0.05, Math.min(0.88, (clientY - rect.top) / rect.height));
                 deployDroneFromDock(id, nx, ny);
@@ -2042,11 +2018,9 @@
             state.dockDrones.splice(idx, 1);
 
             const activeDesign = getActiveDesign();
-            const defaultColor = (state.currentStage === 1 && activeDesign)
-                ? activeDesign.targetColor
-                : '#38bdf8';
+            const defaultColor = (state.currentStage === 1 && activeDesign) ? activeDesign.targetColor : '#38bdf8';
 
-            const newDrone = {
+            state.drones.push({
                 id: id,
                 startX: nx,
                 startY: ny,
@@ -2060,9 +2034,7 @@
                 appearTime: 0.0,
                 leaveTime: 10.0,
                 trail: []
-            };
-
-            state.drones.push(newDrone);
+            });
             state.selectedDroneId = id;
 
             renderDock();
@@ -2086,24 +2058,19 @@
             }
 
             labelEl.textContent = `선택된 드론: #${drone.id}번`;
-            if (state.currentStage === 1 || state.currentStage === 2) {
-                removeBtn.classList.remove('hidden');
-            } else {
-                removeBtn.classList.add('hidden');
-            }
+            if (state.currentStage === 1 || state.currentStage === 2) removeBtn.classList.remove('hidden');
+            else removeBtn.classList.add('hidden');
 
             timingControls.classList.remove('opacity-40', 'pointer-events-none');
 
             document.getElementById('input-light-on').value = drone.lightOn;
             document.getElementById('val-light-on').textContent = `${drone.lightOn.toFixed(1)}초`;
-
             document.getElementById('input-light-off').value = drone.lightOff;
             document.getElementById('val-light-off').textContent = `${drone.lightOff.toFixed(1)}초`;
 
             if (state.currentStage === 3) {
                 document.getElementById('input-appear').value = drone.appearTime;
                 document.getElementById('val-appear').textContent = `${drone.appearTime.toFixed(1)}초`;
-
                 document.getElementById('input-leave').value = drone.leaveTime;
                 document.getElementById('val-leave').textContent = `${drone.leaveTime.toFixed(1)}초`;
             }
@@ -2190,15 +2157,11 @@
             }
         }
 
-        /**
-         * 캔버스 인터랙션 이벤트 (PC 드롭, 마우스 & 모바일 포인터 통합 처리)
-         */
-        canvas.addEventListener('dragover', (e) => {
-            e.preventDefault();
-        });
+        canvas.addEventListener('dragover', (e) => e.preventDefault());
 
         canvas.addEventListener('drop', (e) => {
             e.preventDefault();
+            if (state.isWatchOnlyMode) return;
             const rawId = state.draggedDockId || parseInt(e.dataTransfer.getData('text/plain'), 10);
             if (rawId) {
                 handleDockDropAtClientPos(rawId, e.clientX, e.clientY);
@@ -2219,7 +2182,7 @@
         }
 
         canvas.addEventListener('pointerdown', (e) => {
-            if (state.isPlaying) return;
+            if (state.isPlaying || state.isWatchOnlyMode) return;
             e.preventDefault();
             canvas.setPointerCapture(e.pointerId);
             state.isPointerDown = true;
@@ -2273,7 +2236,7 @@
         });
 
         canvas.addEventListener('pointermove', (e) => {
-            if (!state.isPointerDown || state.isPlaying) return;
+            if (!state.isPointerDown || state.isPlaying || state.isWatchOnlyMode) return;
             e.preventDefault();
 
             const { nx, ny } = getNormalizedPosFromEvent(e);
@@ -2328,6 +2291,7 @@
 
         function closeModal() {
             document.getElementById('custom-modal').classList.add('hidden');
+            document.getElementById('modal-share-box').classList.add('hidden');
         }
 
         function goNextStageFromModal() {
@@ -2339,18 +2303,19 @@
 
         function showGuideModal() {
             document.getElementById('modal-next-btn').classList.add('hidden');
+            document.getElementById('modal-share-box').classList.add('hidden');
             showModal(
                 "📘",
                 "단계별 드론쇼 학습 가이드",
                 "1단계: 5가지 예시 도안 중 하나를 고르거나 [직접 그리기]로 여러 획을 나눠 그린 뒤 [완료]를 누르고, 드론 보관함의 드론을 드래그해 배치하세요.\n\n" +
                 "2단계: 각 드론마다 불이 들어오는 시간과 꺼지는 시간을 다르게 주어 파도처럼 움직이는 효과를 만듭니다.\n\n" +
-                "3단계: 36대의 전체 드론을 드래그해 이동하거나 [직접 그리기] / [내 도안함]을 활용해 목표 대형과 출발·퇴장 시간을 연출해 보세요!"
+                "3단계: 36대의 전체 드론을 드래그해 이동하거나 [직접 그리기] / [내 도안함]을 활용해 목표 대형과 출발·퇴장 시간을 연출해 보세요!\n\n" +
+                "공유하기: [🎬 공연 화면만 공유]를 누르면 편집 도구 없이 밤하늘 공연 화면만 단독으로 보여줄 수 있습니다."
             );
         }
 
-        // 초기 실행 및 화면 리사이즈/회전 대응
         window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 150));
+        window.addEventListener('DOMContentLoaded', checkSharedUrlOnLoad);
     </script>
 </body>
 </html>
